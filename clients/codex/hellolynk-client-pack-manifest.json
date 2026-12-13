@@ -2,7 +2,7 @@
   "contract": "hellolynk-client-npm-pack-manifest-v1",
   "client": "codex",
   "packageName": "@hellolynk-ai/codex-plugin",
-  "version": "0.2.109",
+  "version": "0.2.110",
   "workbench": {
     "path": "plugins/hellolynk-codex/runtime/workbench/hellolynk-workbench-build.json",
     "contract": "hellolynk-shared-workbench-build-v1",
@@ -33,7 +33,7 @@
     {
       "path": "package.json",
       "bytes": 1713,
-      "sha256": "087b2ed9ed4a015ef1fe3218c83f306bdf3be398ebc2b61c7deb6d459dfd16e4"
+      "sha256": "18530e16415020c8c75cc76bed027e18fa416dbd001997e2957219f7268a733e"
     },
     {
       "path": "plugins/hellolynk-codex/.app.json",
@@ -43,7 +43,7 @@
     {
       "path": "plugins/hellolynk-codex/.codex-plugin/plugin.json",
       "bytes": 1669,
-      "sha256": "719067053eed4df470b8339d874e8223c25255107ba083745295b0a25f951240"
+      "sha256": "59355585340245fedd90f09a38f39e4d9a73053dbcbbc45f415611bbf3899bde"
     },
     {
       "path": "plugins/hellolynk-codex/.mcp.json",
@@ -58,7 +58,7 @@
     {
       "path": "plugins/hellolynk-codex/package.json",
       "bytes": 1030,
-      "sha256": "32ca1da1b4923759bb50f16307858dfbcfba97190d2ebca5b36cdce5dbd98249"
+      "sha256": "acbafb3422ab62cb57131e9af76623fdf738466c3954e751ec069e1b9ea2bb23"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/bootstrap/core/hellolynk-client-account.mjs",
@@ -398,12 +398,12 @@
     {
       "path": "plugins/hellolynk-codex/runtime/neutral-host-release-manifest.json",
       "bytes": 14038,
-      "sha256": "1cc211ed647cac6fb9ed1baf6ff880fab737fdb8d29d5619f632b27972c7d57e"
+      "sha256": "e1fcb83efdba9321b6d823a69232d5afa8443b3fd72e1895d67c157d90aae268"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/neutral-host-release-pin.json",
       "bytes": 146,
-      "sha256": "3e23f602c5d086df18ccf85f36585b660757737295cde5c267e940c376217cda"
+      "sha256": "979b3813be7c5bb1b919e9dd2d2d8eda82614ec5db918f5ba706a7467846f116"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/platform/windows/configure-agent.ps1",
@@ -597,8 +597,8 @@
     },
     {
       "path": "plugins/hellolynk-codex/server/native-task-client.mjs",
-      "bytes": 21692,
-      "sha256": "259be10a131e1d10f2609375a1af5c091e786d5fa17223f0e4bbee9aff81dcd3"
+      "bytes": 23436,
+      "sha256": "e420cc1188a81693579c07cf2558762a294637a51fedb249ce707af54e90e659"
     },
     {
       "path": "plugins/hellolynk-codex/server/native-task-runtime.mjs",

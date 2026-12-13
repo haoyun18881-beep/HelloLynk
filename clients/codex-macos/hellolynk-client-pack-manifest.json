@@ -2,7 +2,7 @@
   "contract": "hellolynk-client-npm-pack-manifest-v1",
   "client": "codex",
   "packageName": "@hellolynk-ai/codex-plugin",
-  "version": "0.2.109-macos.1",
+  "version": "0.2.110-macos.1",
   "workbench": {
     "path": "plugins/hellolynk-codex/runtime/workbench/hellolynk-workbench-build.json",
     "contract": "hellolynk-shared-workbench-build-v1",
@@ -33,7 +33,7 @@
     {
       "path": "package.json",
       "bytes": 1776,
-      "sha256": "8a7c4b968af889ae357c2df5152da24fa40643c1a48416175b15f2ac2d978dd1"
+      "sha256": "8cafc283de566d1d1adab7589c84540b466e4c777bf2a47807b0f50ce2876690"
     },
     {
       "path": "plugins/hellolynk-codex/.app.json",
@@ -43,7 +43,7 @@
     {
       "path": "plugins/hellolynk-codex/.codex-plugin/plugin.json",
       "bytes": 1669,
-      "sha256": "719067053eed4df470b8339d874e8223c25255107ba083745295b0a25f951240"
+      "sha256": "59355585340245fedd90f09a38f39e4d9a73053dbcbbc45f415611bbf3899bde"
     },
     {
       "path": "plugins/hellolynk-codex/.mcp.json",
@@ -58,7 +58,7 @@
     {
       "path": "plugins/hellolynk-codex/package.json",
       "bytes": 1030,
-      "sha256": "32ca1da1b4923759bb50f16307858dfbcfba97190d2ebca5b36cdce5dbd98249"
+      "sha256": "acbafb3422ab62cb57131e9af76623fdf738466c3954e751ec069e1b9ea2bb23"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/bootstrap/core/hellolynk-client-account.mjs",
@@ -408,12 +408,12 @@
     {
       "path": "plugins/hellolynk-codex/runtime/neutral-host-release-manifest.json",
       "bytes": 14698,
-      "sha256": "87d8034cabbcea8266e3fbbd21468c4af1feec4cb10f5b9ec5dfeb20a53bd5e9"
+      "sha256": "381b8b9cfa5038a3c3043acc7f7dc0c7d9685c34a890afb4110f92e4d2734895"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/neutral-host-release-pin.json",
       "bytes": 146,
-      "sha256": "63cfa58d1c9a5a4bacb1151dd2fe14db00a350b02d0027792d07e02528673b15"
+      "sha256": "fa64f8a5337dde169e9152c0edaf753ac21d88ac354fc37ae30bd08b2b921fba"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/platform/darwin/hellolynk-keychain-helper.bin",
@@ -617,8 +617,8 @@
     },
     {
       "path": "plugins/hellolynk-codex/server/native-task-client.mjs",
-      "bytes": 21692,
-      "sha256": "259be10a131e1d10f2609375a1af5c091e786d5fa17223f0e4bbee9aff81dcd3"
+      "bytes": 23436,
+      "sha256": "e420cc1188a81693579c07cf2558762a294637a51fedb249ce707af54e90e659"
     },
     {
       "path": "plugins/hellolynk-codex/server/native-task-runtime.mjs",

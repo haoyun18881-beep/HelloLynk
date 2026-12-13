@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "release/package.json",
-      "sha256": "32ca1da1b4923759bb50f16307858dfbcfba97190d2ebca5b36cdce5dbd98249"
+      "sha256": "acbafb3422ab62cb57131e9af76623fdf738466c3954e751ec069e1b9ea2bb23"
     },
     {
       "path": "neutral-host-bootstrap.mjs",

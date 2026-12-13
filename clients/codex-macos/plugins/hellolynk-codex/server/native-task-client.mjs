@@ -1,4 +1,5 @@
 import { readCodexConversationDirectory, readCodexIndexedThread } from "./native-conversation-directory.mjs";
+import { readNativeCaller } from "./native-reply-routes.mjs";
 import crypto from "node:crypto";
 import net from "node:net";
 
@@ -149,8 +150,17 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
     // A valid frame can be followed by close/bad-frame before this resumes.
     assertCurrentConnection(connection);
     if (!Array.isArray(result?.tools)) throw new Error("native_catalog_invalid");
-    catalog = { ...connection, tools: new Map(result.tools.filter((tool) => typeof tool?.name === "string" && typeof tool?.namespace === "string")
-      .map((tool) => [tool.name, tool.namespace])) };
+    const tools = new Map(result.tools.filter(tool => ALLOWED.has(tool?.name) && typeof tool.namespace === "string" && tool.namespace)
+      .map(tool => [tool.name, tool]));
+    // Codex merged archive lookup into history. Resolve it once per pipe for
+    // both receiver readiness and calls. A recent-only list cannot prove closure.
+    const history = tools.get("list_threads");
+    const fields = history?.inputSchema?.properties;
+    if (!tools.has("list_archived_threads") && fields?.archived?.type === "boolean"
+        && Array.isArray(fields.mode?.enum) && fields.mode.enum.includes("history")) {
+      tools.set("list_archived_threads", history);
+    }
+    catalog = { ...connection, tools };
     return catalog;
   };
 
@@ -187,6 +197,24 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
     throw new Error("native_thread_lifecycle_unknown");
   };
 
+  const verifyLocalCaller = async (threadId, readOptions) => {
+    const connection = await list();
+    const { thread } = await client.call("read_thread", { threadId, hostId: "local", ...readOptions, includeOutputs: false });
+    assertCurrentConnection(connection);
+    if (thread?.id !== threadId || thread.kind !== "codex" || thread.hostId !== "local")
+      throw new Error("native_caller_unavailable");
+  };
+
+  const readDirectory = (threadId, projects) => readCodexConversationDirectory({ home: env.CODEX_HOME, callerThreadId: threadId, projects });
+  const readRegisteredDirectory = async (scope, projects) => {
+    // Another proxy of the same binding may have seen a live executor since
+    // this worker took its lease. Only use that receiver-owned registration.
+    const threadId = await readNativeCaller(scope);
+    if (!threadId || threadId === callerThreadId) return null;
+    await verifyLocalCaller(threadId, { includeTurns: false });
+    return readDirectory(threadId, projects);
+  };
+
   const client = {
     callerThreadId,
     beforeTick() { threadListings = { archivedPages: new Map(), unarchivedIds: null }; },
@@ -199,10 +227,8 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
         // Runtime calls ensureTools before acquiring its worker lease. A window
         // that is still starting can retry on the existing tick without owning
         // delivery or needing a new model tool call.
-        const read = await client.call("read_thread", { threadId: callerThreadId, hostId: "local", turnLimit: 1, includeOutputs: false });
+        await verifyLocalCaller(callerThreadId, { turnLimit: 1 });
         assertCurrentConnection(available);
-        if (read?.thread?.id !== callerThreadId || read.thread.kind !== "codex" || read.thread.hostId !== "local")
-          throw new Error("native_caller_unavailable");
         callerVerified = true;
       }
     },
@@ -212,15 +238,17 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
         if (!ALLOWED.has(tool)) throw new Error("native_tool_disallowed");
         const available = await list();
         assertCurrentConnection(available);
-        const namespace = available.tools.get(tool);
-        if (!namespace) throw new Error("native_tool_unavailable");
+        const method = available.tools.get(tool);
+        if (!method) throw new Error("native_tool_unavailable");
+        if (tool === "list_archived_threads" && method.name === "list_threads")
+          args = { ...args, mode: "history", archived: true };
         const dispatch = tool === "create_thread" || tool === "send_message_to_thread";
         // Discovery/reconnect may outlive receiver stop or an account change.
         // Recheck after that wait; no native request has been written yet.
         if (dispatch && context?.stillCurrent && !await context.stillCurrent()) throw new Error("native_scope_changed");
         const result = await request("tools/call", {
-          arguments: args, callId: `mcp-call-${crypto.randomUUID()}`, namespace,
-          callerSource: "codex", threadId: callerThreadId, tool,
+          arguments: args, callId: `mcp-call-${crypto.randomUUID()}`, namespace: method.namespace,
+          callerSource: "codex", threadId: callerThreadId, tool: method.name,
         }, available, () => {
           // Synchronous fence adjacent to write(), including stop while an
           // asynchronous scope check or argument serialization was pending.
@@ -286,13 +314,19 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
       }
       return matches.length === 1 ? { threadId: matches[0] } : null;
     },
-    async listConversations(query = {}) {
+    async listConversations(query = {}, scope) {
       let projects = [];
-      try { const value = await client.call("list_projects", {}); projects = value.projects || []; } catch {}
+      if (!query.exactTitle) {
+        try { const value = await client.call("list_projects", {}); projects = value.projects || []; } catch {}
+      }
       let directory;
-      try { directory = await readCodexConversationDirectory({ home: env.CODEX_HOME, callerThreadId, projects }); }
-      catch {
-        const value = await client.call("list_threads", { limit: 1000 });
+      try { directory = await readDirectory(callerThreadId, projects); }
+      catch (error) {
+        if (scope && error.message === "codex_native_directory_owner_unavailable")
+          directory = await readRegisteredDirectory(scope, projects).catch(() => null);
+      }
+      if (!directory) {
+        const value = await client.call("list_threads", { limit: 50 });
         directory = { coverage: "partial", exactTargetSupported: true,
           conversations: [...(value.pinnedThreads || []), ...(value.threads || [])]
             .filter(row => row.kind === "codex" && row.hostId === "local").map(row => ({
