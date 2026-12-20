@@ -2,7 +2,7 @@
   "contract": "hellolynk-client-npm-pack-manifest-v1",
   "client": "trae-work",
   "packageName": "@hellolynk-ai/trae-work-mcp",
-  "version": "0.4.104",
+  "version": "0.4.105",
   "workbench": {
     "path": "runtime/workbench/hellolynk-workbench-build.json",
     "contract": "hellolynk-shared-workbench-build-v1",
@@ -23,7 +23,7 @@
     {
       "path": "integrations/trae-work/package.json",
       "bytes": 496,
-      "sha256": "89de743670df0d1e0446561141e2578709ecc65c003fd2471446d6ab7234f581"
+      "sha256": "c53ac826def6f98249793f8319b99bb8d0670f6ad89f1c232ff8273f07bb7f32"
     },
     {
       "path": "integrations/trae-work/runtime/neutral-host-bootstrap.mjs",
@@ -62,8 +62,8 @@
     },
     {
       "path": "integrations/trae-work/server/native-task-cdp.mjs",
-      "bytes": 17359,
-      "sha256": "587703b7d98dad6c320e4c2f98bf50d4f78d29483ccc01ac1ca27af026f3c5a4"
+      "bytes": 18502,
+      "sha256": "c6b69cf31536a46bcda7f6c5889ed3b12b74cd6eff8a02e5eff293b1f8bd9f33"
     },
     {
       "path": "integrations/trae-work/server/native-task-worker.mjs",
@@ -103,7 +103,7 @@
     {
       "path": "package.json",
       "bytes": 1851,
-      "sha256": "af35d6c3c7055a7f249dedd8721ea5970b277391b48826328f93dc0f4921538c"
+      "sha256": "a41b91c58c2a44d7682221149e6e22cf2dfd839318cb27e55bc0e5cf51f85e82"
     },
     {
       "path": "README.md",
@@ -448,12 +448,12 @@
     {
       "path": "runtime/neutral-host-release-manifest.json",
       "bytes": 15630,
-      "sha256": "567e1cca4809acdfe4e9c6e09ac5572518f4c3e86d7abfa2dd0246ce938ce532"
+      "sha256": "9c6fffc36b9874c05503a5d7aa4e8187e486bed64fc948f14bd261449bb5f521"
     },
     {
       "path": "runtime/neutral-host-release-pin.json",
       "bytes": 146,
-      "sha256": "9a3ed3f22a009215ec6c91f1518c6bd83902a7689dc6aa2a7222e727a2d41bc9"
+      "sha256": "9669dc1ad0a6246c51496d128f223a2197c7a066adb707e2df12183ebb7b764d"
     },
     {
       "path": "runtime/platform/windows/configure-agent.ps1",

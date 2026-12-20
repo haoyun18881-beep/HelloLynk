@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "release/integrations/trae-work/package.json",
-      "sha256": "89de743670df0d1e0446561141e2578709ecc65c003fd2471446d6ab7234f581"
+      "sha256": "c53ac826def6f98249793f8319b99bb8d0670f6ad89f1c232ff8273f07bb7f32"
     },
     {
       "path": "connect-activate.mjs",
@@ -384,7 +384,7 @@
     },
     {
       "path": "release/integrations/trae-work/server/native-task-cdp.mjs",
-      "sha256": "587703b7d98dad6c320e4c2f98bf50d4f78d29483ccc01ac1ca27af026f3c5a4"
+      "sha256": "c6b69cf31536a46bcda7f6c5889ed3b12b74cd6eff8a02e5eff293b1f8bd9f33"
     },
     {
       "path": "release/integrations/trae-work/server/native-task-worker.mjs",

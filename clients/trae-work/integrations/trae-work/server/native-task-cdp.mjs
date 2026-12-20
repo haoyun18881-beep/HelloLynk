@@ -21,19 +21,29 @@ export async function discoverTraeNativeTaskTarget(debugEndpoint = "http://127.0
 // Executed in TRAE's already initialized SOLO Lite SDK. No editor, selection,
 // window command, synthetic keyboard event or DOM mutation is used.
 export async function invokeTraeSdk(requireModule, operation, input, noticePrefixes = NATIVE_NOTICE_PREFIXES) {
-  // Read only modules TRAE already loaded: requiring an ID would run its factory, and TRAE
-  // builds renumber the SDK entry module, which is found by its named exports instead.
+  // Both the SDK and chat service move between builds. Requiring a guessed ID
+  // would execute a factory. Inspect only exports of already loaded modules.
   const own = (value, key) => { try { return Object.prototype.hasOwnProperty.call(value, key); } catch { return false; } };
-  const loaded = id => own(requireModule?.c, id) && requireModule.c[id]?.loaded === true ? requireModule.c[id].exports : undefined;
-  const entries = Object.keys(requireModule?.c || {}).map(loaded).filter(exports => exports
-    && ["streamDomainService", "sessionStore", "isSessionProcessing", "SessionStatus", "SoloEnv", "SoloMode"].every(name => own(exports, name)));
-  const sdk = entries.length === 1 ? entries[0] : undefined, service = loaded(40650)?.kd;
-  if (typeof service?.createSession !== "function" || typeof service?.sendMessage !== "function"
-    || typeof service?.initSessionForSoloLite !== "function"
-    || typeof service?.chatApi?.getSession !== "function" || typeof sdk?.streamDomainService?.createUserMessage !== "function"
+  const cache = Object.getOwnPropertyDescriptor(requireModule, "c")?.value;
+  const loaded = Object.values(cache || {}).filter(mod => mod?.loaded === true && mod.exports).map(mod => mod.exports);
+  const entries = loaded.filter(exports =>
+    ["streamDomainService", "sessionStore", "isSessionProcessing", "SessionStatus", "SoloEnv", "SoloMode"].every(name => own(exports, name)));
+  const sdk = entries.length === 1 ? entries[0] : undefined;
+  if (typeof sdk?.streamDomainService?.createUserMessage !== "function"
     || typeof sdk?.sessionStore?.sessionById?.get !== "function" || typeof sdk?.sessionStore?.sessionMessageIds?.get !== "function"
     || typeof sdk?.sessionStore?.lastUserMessage?.get !== "function" || typeof sdk?.isSessionProcessing !== "function")
     throw new Error("trae_native_api_unavailable");
+  // 3.4.38 re-exports the same service twice. Distinct services are ambiguous.
+  const services = new Set();
+  for (const exports of loaded) {
+    if (!own(exports, "kd")) continue;
+    const candidate = exports.kd;
+    if (typeof candidate?.createSession === "function" && typeof candidate?.sendMessage === "function"
+      && typeof candidate?.initSessionForSoloLite === "function" && typeof candidate?.chatApi?.getSession === "function")
+      services.add(candidate);
+  }
+  if (services.size !== 1) throw new Error("trae_native_api_unavailable");
+  const [service] = services;
   const idPattern = /^[A-Za-z0-9][A-Za-z0-9_.:-]{2,240}$/;
   const id = input?.nativeTaskId;
   let emptyNewSession = false;
@@ -147,6 +157,22 @@ export async function invokeTraeSdk(requireModule, operation, input, noticePrefi
   return { status: "submitted_unconfirmed", nativeTaskId: id, userMessageId: result.userMessageId };
 }
 
+// Serialized into the renderer. Minified variable names change; aliases of
+// one module cache are common. Never call a candidate function to identify it.
+async function selectTraeRuntime(candidates, invoke) {
+  const seen = new Set();
+  let match = -1;
+  for (const [index, candidate] of candidates.entries()) {
+    const cache = Object.getOwnPropertyDescriptor(candidate, "c")?.value;
+    if (!cache || typeof cache !== "object" || seen.has(cache)) continue;
+    seen.add(cache);
+    try { await invoke(candidate, "probe", {}, []); } catch { continue; }
+    if (match !== -1) return -1;
+    match = index;
+  }
+  return match;
+}
+
 export async function findTraeLoadedRuntime(call) {
   const imported = await call("Runtime.evaluate", { expression: `(async()=>{const url=new URL('../../../../../node_modules/@byted-icube/solo-lite/dist/index.mjs',location.href);return (await import(url.href)).bootstrapSoloLite})()`, awaitPromise: true, returnByValue: false });
   if (imported.exceptionDetails || !imported.result?.objectId) throw failure("trae_native_api_unavailable");
@@ -154,15 +180,20 @@ export async function findTraeLoadedRuntime(call) {
   const scopes = props.internalProperties?.find(p => p.name === "[[Scopes]]")?.value?.objectId;
   if (!scopes) throw failure("trae_native_api_unavailable");
   const list = await call("Runtime.getProperties", { objectId: scopes, ownProperties: true });
+  const candidates = [];
   for (const scope of list.result || []) {
     if (!scope.value?.objectId || scope.value.description === "Global") continue;
     const vars = await call("Runtime.getProperties", { objectId: scope.value.objectId, ownProperties: true });
     for (const variable of vars.result || []) {
-      if (variable.name !== "l" || variable.value?.type !== "function") continue;
-      const check = await call("Runtime.callFunctionOn", { objectId: variable.value.objectId,
-        functionDeclaration: `function(){return (${invokeTraeSdk.toString()})(this,"probe",{},${JSON.stringify(NATIVE_NOTICE_PREFIXES)})}`, awaitPromise: true, returnByValue: true });
-      if (!check.exceptionDetails && check.result?.value?.available === true) return variable.value.objectId;
+      if (variable.value?.type === "function" && variable.value.objectId) candidates.push(variable.value.objectId);
     }
+  }
+  if (candidates.length) {
+    const check = await call("Runtime.callFunctionOn", { objectId: candidates[0],
+      functionDeclaration: `function(...others){return (${selectTraeRuntime.toString()})([this,...others],${invokeTraeSdk.toString()})}`,
+      arguments: candidates.slice(1).map(objectId => ({ objectId })), awaitPromise: true, returnByValue: true });
+    const index = check.result?.value;
+    if (!check.exceptionDetails && Number.isInteger(index) && candidates[index]) return candidates[index];
   }
   throw failure("trae_native_api_unavailable");
 }
