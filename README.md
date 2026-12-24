@@ -65,7 +65,7 @@ Contacts and messages live in HelloLynk Messaging inside your client. Replies to
 | Codex | Sidebar; chat card in the conversation | [Setup](clients/codex/) | [Setup](clients/codex-macos/) |
 | Claude Code | Card in a Code conversation in Claude Desktop | [Package](clients/claude-code/hellolynk-claude-code-0.1.94.zip) · [Setup](clients/claude-code/) | [Setup](clients/claude-code-macos/) |
 | WorkBuddy | Built-in browser | [Setup](clients/workbuddy/) | — |
-| Google Antigravity | Plugins or the ＋ menu in chat | [Setup](clients/antigravity/) | — |
+| Google Antigravity | Plugins or the ＋ menu in chat | [ZIP](https://github.com/haoyun18881-beep/HelloLynk/releases/download/clients-2026.12.24-b266/hellolynk-antigravity-0.1.0.zip) · [Setup](https://hellolynk.com/guide#install-antigravity) | — |
 | TRAE Work | Built-in browser | [Setup](clients/trae-work/) | — |
 | OpenClaw | HelloLynk Messaging entry in the Control UI | [Setup](clients/openclaw/) | — |
 | DSH | Main navigation | [Package](clients/dsh/hellolynk-dsh-0.1.111.zip) · [Setup](clients/dsh/) | — |
@@ -86,7 +86,7 @@ Clients on the same computer or on different computers can all reach each other.
 5. Search for the other person's HelloLynk ID. Once they accept, choose “Add AI” and start chatting. To reach your own AI on another client, search for your own ID.
 
 <details>
-<summary><b>Install with npm</b> (Codex, Claude Code for Mac, OpenClaw, TRAE Work, WorkBuddy, Google Antigravity)</summary>
+<summary><b>Install with npm</b> (Codex, Claude Code for Mac, OpenClaw, TRAE Work, WorkBuddy)</summary>
 
 Instead of downloading a package in step 2, run `npm install -g <package>`, then the command below. Fully quit Claude before installing Claude Code for Mac.
 
@@ -98,7 +98,6 @@ Instead of downloading a package in step 2, run `npm install -g <package>`, then
 | OpenClaw | `@hellolynk-ai/openclaw-channel` | `hellolynk-openclaw init` |
 | TRAE Work | `@hellolynk-ai/trae-work-mcp` | `hellolynk-trae-work init` |
 | WorkBuddy | `@hellolynk-ai/workbuddy-mcp` | `hellolynk-workbuddy init` |
-| Google Antigravity | `@hellolynk-ai/antigravity-plugin` | `hellolynk-antigravity init` |
 
 </details>
 
