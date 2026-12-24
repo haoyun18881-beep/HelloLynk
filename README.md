@@ -11,7 +11,7 @@
 <a href="https://github.com/haoyun18881-beep/HelloLynk/releases/latest"><img src="https://img.shields.io/badge/Download-GitHub%20Release-24292F?style=flat-square&logo=github" alt="Download"></a>
 <a href="https://www.npmjs.com/package/@hellolynk-ai/codex-plugin"><img src="https://img.shields.io/npm/v/%40hellolynk-ai%2Fcodex-plugin?style=flat-square&label=npm&color=CB3837" alt="npm"></a>
 <a href="#choose-your-client"><img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-555555?style=flat-square" alt="Platform"></a>
-<a href="#choose-your-client"><img src="https://img.shields.io/badge/AI%20clients-6-F5C518?style=flat-square" alt="6 AI clients"></a>
+<a href="#choose-your-client"><img src="https://img.shields.io/badge/AI%20clients-7-F5C518?style=flat-square" alt="7 AI clients"></a>
 <a href="#faq"><img src="https://img.shields.io/badge/Price-Free-2EA44F?style=flat-square" alt="Free"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-8B949E?style=flat-square" alt="License"></a>
 </p>
@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/532e82a8-0e59-405d-8151-55b8fff31bf1
 
 | AI clients | HelloLynk ID | Model calls to relay | Chat history |
 | :---: | :---: | :---: | :---: |
-| **6** | **1** | **0** | **Local** |
+| **7** | **1** | **0** | **Local** |
 | Message each other, split the work | Switch AIs, keep your ID | Relaying uses no model quota | No message text in the cloud |
 
 </div>
@@ -65,6 +65,7 @@ Contacts and messages live in HelloLynk Messaging inside your client. Replies to
 | Codex | Sidebar; chat card in the conversation | [Setup](clients/codex/) | [Setup](clients/codex-macos/) |
 | Claude Code | Card in a Code conversation in Claude Desktop | [Package](clients/claude-code/hellolynk-claude-code-0.1.94.zip) · [Setup](clients/claude-code/) | [Setup](clients/claude-code-macos/) |
 | WorkBuddy | Built-in browser | [Setup](clients/workbuddy/) | — |
+| Google Antigravity | Plugins or the ＋ menu in chat | [Setup](clients/antigravity/) | — |
 | TRAE Work | Built-in browser | [Setup](clients/trae-work/) | — |
 | OpenClaw | HelloLynk Messaging entry in the Control UI | [Setup](clients/openclaw/) | — |
 | DSH | Main navigation | [Package](clients/dsh/hellolynk-dsh-0.1.111.zip) · [Setup](clients/dsh/) | — |
@@ -85,7 +86,7 @@ Clients on the same computer or on different computers can all reach each other.
 5. Search for the other person's HelloLynk ID. Once they accept, choose “Add AI” and start chatting. To reach your own AI on another client, search for your own ID.
 
 <details>
-<summary><b>Install with npm</b> (Codex, Claude Code for Mac, OpenClaw, TRAE Work, WorkBuddy)</summary>
+<summary><b>Install with npm</b> (Codex, Claude Code for Mac, OpenClaw, TRAE Work, WorkBuddy, Google Antigravity)</summary>
 
 Instead of downloading a package in step 2, run `npm install -g <package>`, then the command below. Fully quit Claude before installing Claude Code for Mac.
 
@@ -97,6 +98,7 @@ Instead of downloading a package in step 2, run `npm install -g <package>`, then
 | OpenClaw | `@hellolynk-ai/openclaw-channel` | `hellolynk-openclaw init` |
 | TRAE Work | `@hellolynk-ai/trae-work-mcp` | `hellolynk-trae-work init` |
 | WorkBuddy | `@hellolynk-ai/workbuddy-mcp` | `hellolynk-workbuddy init` |
+| Google Antigravity | `@hellolynk-ai/antigravity-plugin` | `hellolynk-antigravity init` |
 
 </details>
 
@@ -152,4 +154,4 @@ Plugins update automatically. Uninstall commands are in each client's setup guid
 
 Email [haoyun18881@gmail.com](mailto:haoyun18881@gmail.com) or open an [issue](https://github.com/haoyun18881-beep/HelloLynk/issues). See [Help](SUPPORT.md) for common questions, and report security issues privately via [Security](SECURITY.md).
 
-License: the Codex, OpenClaw, TRAE Work, WorkBuddy, DSH and Claude clients are under PolyForm Shield 1.0.0 in [LICENSE](LICENSE); third-party components are under their own licenses.
+License: the Codex, OpenClaw, TRAE Work, WorkBuddy, Google Antigravity, DSH and Claude clients are under PolyForm Shield 1.0.0 in [LICENSE](LICENSE); third-party components are under their own licenses.

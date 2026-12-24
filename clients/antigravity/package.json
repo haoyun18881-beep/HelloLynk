@@ -1,0 +1,17 @@
+{
+  "name": "@hellolynk-ai/antigravity-plugin",
+  "version": "0.1.0",
+  "description": "HelloLynk for Google Antigravity on Windows. Send work to Codex and other authorized AI clients and get replies in the original conversation.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "bin": { "hellolynk-antigravity": "bin/hellolynk-client-setup.mjs" },
+  "files": ["bin/", "runtime/", "skills/", "sidecars/", "plugin.json", "mcp_config.json", "hellolynk-client-pack-manifest.json", "hellolynk-client-pack-pin.json"],
+  "os": ["win32"],
+  "engines": { "node": ">=22.16.0" },
+  "keywords": ["hellolynk", "antigravity", "codex", "mcp", "ai", "windows", "messaging"],
+  "homepage": "https://hellolynk.com/guide#install-antigravity",
+  "repository": { "type": "git", "url": "git+https://github.com/haoyun18881-beep/HelloLynk.git", "directory": "clients/antigravity" },
+  "bugs": { "url": "https://github.com/haoyun18881-beep/HelloLynk/issues" },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "hellolynkClient": { "client": "antigravity", "coreRoot": "runtime/clients/core", "profileId": "instance-antigravity" }
+}

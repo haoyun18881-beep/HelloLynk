@@ -1,0 +1,6 @@
+{
+  "name": "hellolynk",
+  "logo": "runtime/clients/workbench/ui/hellolynk-mark.png",
+  "description": "用 HelloLynk 与已授权的 Codex 等客户端联系。回复会回到发信的对话。",
+  "suggestedPrompts": ["打开 HelloLynk", "查看这条对话收到的 HelloLynk 来信"]
+}

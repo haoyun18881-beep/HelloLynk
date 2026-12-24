@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "workbench": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/runtime/integrations/antigravity/app.mjs"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "display_name": "HelloLynk",
+  "description": "把已授权来信的提醒送到对应对话。正文由收件对话读取。",
+  "command": "node",
+  "args": ["../../runtime/integrations/antigravity/receive.mjs"],
+  "restart_policy": "always",
+  "agent_permissions": { "allows_user_interactions": false }
+}

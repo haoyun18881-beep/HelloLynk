@@ -1,0 +1,549 @@
+{
+  "contract": "hellolynk-client-npm-pack-manifest-v1",
+  "client": "antigravity",
+  "packageName": "@hellolynk-ai/antigravity-plugin",
+  "version": "0.1.0",
+  "workbench": {
+    "path": "runtime/clients/workbench/hellolynk-workbench-build.json",
+    "contract": "hellolynk-shared-workbench-build-v1",
+    "version": "1.3.44",
+    "manifestSha256": "092e11158e76069c70d31b51f40ea1422aed3aa5844cdd9b2608158ead1cb584"
+  },
+  "files": [
+    {
+      "path": "bin/hellolynk-client-setup.mjs",
+      "bytes": 9139,
+      "sha256": "57331f50080330fd4e7aaad0b08baae2ada95190b220d5348a6743717ce24a47"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 6043,
+      "sha256": "3a89b3f0454713827872897a4178c8dd97c3d7ef74cb6bfef766267a50ad090c"
+    },
+    {
+      "path": "mcp_config.json",
+      "bytes": 150,
+      "sha256": "d11434ba64fe83b7aa3cdfc396fdd376b736356fcd0e2e2940d342f33799818b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1161,
+      "sha256": "ec0deacebd5499e06f5b4b0166e68412e37a8092ba6922981dfbfd10f30eebd7"
+    },
+    {
+      "path": "plugin.json",
+      "bytes": 290,
+      "sha256": "92898b89e9cd045655b56ee6c10d42098be49f70745b3a5068b9f6522a553098"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2722,
+      "sha256": "a7a00c37a1af4ff39b37eb731fa65adab7e721e8122a59eafb75041ba3fc55c7"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-agent-configurator.mjs",
+      "bytes": 32914,
+      "sha256": "505b010ffd2c3fb614f2a4c6eae92a9fc5b640b8e48dff39e563dcbaabfd344b"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-client-account.mjs",
+      "bytes": 8438,
+      "sha256": "e25bc82af6266f4da73fc48b1d83dee1fbd210a0e2155fca3e1b5a737ddc6c0e"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-client-core.mjs",
+      "bytes": 36715,
+      "sha256": "1fb8f11e78c0c26e74a4e76dbf295131b63ab6908e964c62e6452e31a694f67a"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-client-profile.mjs",
+      "bytes": 9359,
+      "sha256": "8be37831c96610e3d0a64848ada86488970cc6079e49764b47d8a8b2ba852269"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-client-update-entry.mjs",
+      "bytes": 1939,
+      "sha256": "d9548eacda8632976e42aafc65f0cef2ec9c5233d2d53b31b02aec0a1702b5eb"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-client-update-runtime.mjs",
+      "bytes": 41667,
+      "sha256": "f00c7f95b83931240965cc3979837a71fba9b8ab1ce667e02289598b12c89b5b"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-client-update.mjs",
+      "bytes": 30909,
+      "sha256": "a2a2e22e186a38bbbf044a1065fd242e7eeeeda878a9c73a36e6fe7d2a57c145"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-contact-request-e2ee.mjs",
+      "bytes": 34163,
+      "sha256": "657664c6250d2738061e1ec2680eda6b36063c357d9e2d9c743e4218ece50895"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-darwin-host.mjs",
+      "bytes": 15242,
+      "sha256": "ded97c3bc3dd65ca75305f5199a1340dffb987a5f283454d60586df8b6b55c09"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-darwin-vault.mjs",
+      "bytes": 7506,
+      "sha256": "b6094d856af016e674e4a0183a4e474397bbe92e66638743fa62fe085b554d30"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-device-enrollment.mjs",
+      "bytes": 26679,
+      "sha256": "be3d5db608883d733f15bac190dd347a2fab5f5d979c43c2a23fd74381565337"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-direct-text-e2ee-client.mjs",
+      "bytes": 96999,
+      "sha256": "4007bf5e6c91df00adf10384cc1f0d0d28491b8ded518365dddbac717f3ac5be"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-direct-text-e2ee.mjs",
+      "bytes": 50045,
+      "sha256": "f0abc3714cfad007669140ead4bfbb3f5bd56edd24d4389c3addee3f42887a01"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-host-auth.mjs",
+      "bytes": 12081,
+      "sha256": "db1ec56f4e60e6450fba50188eecf89748f39f5d7a75c2456c30a6053233555d"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-host-protected-store.mjs",
+      "bytes": 130036,
+      "sha256": "ad143d25f0fa03d01ebcb691b90a71a8a25a158588f4d4dc2ab72065166635fa"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-host-transport-client.mjs",
+      "bytes": 40278,
+      "sha256": "942d000099f334b075a93061f2bd1ac5695fb66b799071a6ec718175d515f530"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-host.mjs",
+      "bytes": 109419,
+      "sha256": "f91a0f9238782af46a09cd50ddd68652c59917346fe0b151e6b1dbe89132dfa1"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-human-confirmation-ledger.mjs",
+      "bytes": 14416,
+      "sha256": "43b6b6baea422eb226c850f15966c907d834bc2f5aadbab6ee0c9e05445f182f"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-human-relationship-controller.mjs",
+      "bytes": 48560,
+      "sha256": "7ef584c30febf0e142f621b719e433c0a9f5d976bbb917ab15f6cc1abb39ad52"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-inbox-read-state.mjs",
+      "bytes": 548,
+      "sha256": "bf2353075f0a10cc3492c0d7309f8d3fef4a4bda1996b878cfbae8515beaeb34"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-indexed-message-store.mjs",
+      "bytes": 117252,
+      "sha256": "61a9d642fb0453aa949c6e634a30ae3f8562a81d3a666580a2f32d414c9f80ad"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-instance-conversation.mjs",
+      "bytes": 8525,
+      "sha256": "f00161cbdab48b33f0be1a809389145c167d8b8bdfab32d8c929db3bc167b4a1"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-contact-requests.mjs",
+      "bytes": 61662,
+      "sha256": "9724729b28c4c979696fcd53531e89eddb18a3045e32f602ecfb002af1c44b4c"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-contacts.mjs",
+      "bytes": 53830,
+      "sha256": "7d3d7ab978cfc08afd4ed58822cae7fcd988cf68d67ee831b42ae061d4f5e5da"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-data-migration.mjs",
+      "bytes": 28926,
+      "sha256": "1e791114633770fe3955842725965798dfd749e1dbf513f08efc4e01b9ed1756"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-data-protection.mjs",
+      "bytes": 26663,
+      "sha256": "cea4f73ec5a31918c48bd8234e28d38ff1bb8028d2591f542b15ee12b2238e1f"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-identity-trust.mjs",
+      "bytes": 17573,
+      "sha256": "bf6da46132f3885ad88b3566f9e04476fb3a862a48e629f987d5b95c36953c0c"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-messaging.mjs",
+      "bytes": 140093,
+      "sha256": "23e701818b18b96ba36ad1dfc3c2489d80fec8dafa2f433cf29947175786ed07"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-peer-transport.mjs",
+      "bytes": 7231,
+      "sha256": "9c32b2fa5f716f1ff36e09b3f2cd697479acc2f3c6bcb6e96045f5ca65e3b1c6"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-local-process-lock.mjs",
+      "bytes": 6620,
+      "sha256": "5212990a98b9ad2eb83fa2d5fb8a123d687c5ef6daf6cba49a4b6d04a7fe251e"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-model-inbox.mjs",
+      "bytes": 12375,
+      "sha256": "62bc45fa85ae2a8ba2a873f7f267966b2d60e7ed44f993aaa6ad5e5a1b53d8a3"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-model-notices.cjs",
+      "bytes": 2736,
+      "sha256": "c1b0d9071d3750c87755bc9fdf969d89c7fa62a0dede4c37b8cb2954b81163b0"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-addressing-tools.cjs",
+      "bytes": 19436,
+      "sha256": "8088f774ea5bd2e92dfcd97198e82a8f965b38f5f613e38702eb7760d732b51b"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-conversations.mjs",
+      "bytes": 17877,
+      "sha256": "671030938a5259f6cce0c1eb4e61997f7f89232c677c9ba26062daea91b6f8c6"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-human-confirmation-broker.mjs",
+      "bytes": 39735,
+      "sha256": "f190c28af2703b58a685a57213b2789df7eda35d7699d718f9420cd1dddd1b65"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-inbox-runtime.mjs",
+      "bytes": 30029,
+      "sha256": "039ba7fe8273357d178556fc57e751c469e2bf0056bcaee5029e7fe376099c72"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-notice.mjs",
+      "bytes": 2986,
+      "sha256": "6a5fe50fbccac465d690612839eaf7c10a5622cd84151277b0bf4507eccbe087"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-reply-routes.mjs",
+      "bytes": 4782,
+      "sha256": "595245e9b07b881a404184e513116af423b852f34a8c06c39b5bdb5350fe3d00"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-native-worker-lease.mjs",
+      "bytes": 3775,
+      "sha256": "e4e6864ff047b1d3511c363eb2bc7a3a3841a453f5d9d40b94bde55cc38cebc5"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-neutral-host-assembly.mjs",
+      "bytes": 46553,
+      "sha256": "eea49b0a0cafc65956bc56575c945a7676df0737675833b61ab905253482e50f"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-neutral-host-installation-store.mjs",
+      "bytes": 33232,
+      "sha256": "42ae1e7deb876a8308b7bfed6a7b891d1834117b62504fc5befe3f91a0b4c740"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-neutral-host-launcher.mjs",
+      "bytes": 29655,
+      "sha256": "d94b853a7ed1ebc9c7e9bd7c37e2405e39849fb6d4ddf3d697e17ba169eda6d2"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-neutral-host-process.mjs",
+      "bytes": 229775,
+      "sha256": "9476d42759f8f11ccf3e7df1fd1e8fc9f180c93ee037c07ade6b4ba50ed19ee4"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-neutral-host-store-adapters.mjs",
+      "bytes": 25011,
+      "sha256": "3e425ca2cc111e750f55e94be2561cae8a3b308e473fb549e42da3443b67fd34"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-neutral-host-workbench-read-model.mjs",
+      "bytes": 62466,
+      "sha256": "4ecdea1100d91cf7eb04054eb7d490bc5a0c02d90585bac967e651ded66ca616"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-platform-credential-store.mjs",
+      "bytes": 40123,
+      "sha256": "4b4b27cd86f4816e5e6ec4914816a335cdea5c4b4ffb2091775c061a9676a69c"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-relay-client-cli.mjs",
+      "bytes": 9644,
+      "sha256": "29707c4e0d91d5db6f46408b4c1101b9ab30b117500a9e315da8802e71a43010"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-release-retention.mjs",
+      "bytes": 25655,
+      "sha256": "b66332b4bb9a2d48e941f415c756edcd72b535251e77bad6706ee590d67bbc0f"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-runtime-safety.cjs",
+      "bytes": 24643,
+      "sha256": "43d576d9f774409f4a735793c1503a6f397e787b10c59a4ac9cc9257299f5efe"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-workbench-action-grants.mjs",
+      "bytes": 16481,
+      "sha256": "076d1bb848c85c06695440f33daebd853a9f49147a85cf582cc3e2964d95198a"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-workbench-connection.mjs",
+      "bytes": 14351,
+      "sha256": "57a9222f0aed8fdcf15c584ac65a8a07222624c18d8f6264325ba3248e9eccb7"
+    },
+    {
+      "path": "runtime/clients/core/hellolynk-workbench-mcp-app.mjs",
+      "bytes": 10831,
+      "sha256": "f685967e79eebb57afada77e67a2a47f4aa89e3ca676cef988901bf728038151"
+    },
+    {
+      "path": "runtime/clients/platform/windows/configure-agent.ps1",
+      "bytes": 12778,
+      "sha256": "7dc7c75bf0f7e45060b041a08d502993afe84581040f165e7f4437bf490708fa"
+    },
+    {
+      "path": "runtime/clients/platform/windows/credential-store.ps1",
+      "bytes": 40188,
+      "sha256": "8f288c91a1f6ecaf2651baab9bdfc55014c11ea9e165f203ca7a69f4d47d7917"
+    },
+    {
+      "path": "runtime/clients/platform/windows/hellolynk-host-protected-store.ps1",
+      "bytes": 153797,
+      "sha256": "c2dee3e4fc0583fafad91990a5269dc377e6610ccaed15d9314af95599c0dcc9"
+    },
+    {
+      "path": "runtime/clients/platform/windows/hellolynk-human-confirmation-ledger.ps1",
+      "bytes": 14787,
+      "sha256": "4612561e2128dfd96c018f2c2d9ae41016f35bb6df8536314e9f0fb428165a82"
+    },
+    {
+      "path": "runtime/clients/platform/windows/hellolynk-local-data-key.ps1",
+      "bytes": 12055,
+      "sha256": "0976a0ecdd724e767b87e65743a230569c3fcb30e2449cf38bb718eb1604c15c"
+    },
+    {
+      "path": "runtime/clients/platform/windows/hellolynk-native-human-confirmation-broker.ps1",
+      "bytes": 9349,
+      "sha256": "757a731a3e8761d5d473db19ecfc330783f2826663a0057c4d6896e679d7a388"
+    },
+    {
+      "path": "runtime/clients/workbench/candidate-bootstrap.mjs",
+      "bytes": 2384,
+      "sha256": "891b02f750693e5b4836e716922c2d632f6736b2a5b3b7417f161499459f3f56"
+    },
+    {
+      "path": "runtime/clients/workbench/contract.mjs",
+      "bytes": 68516,
+      "sha256": "f42a3079b2a4718c04e43bda28812e1d9508074d86aa004f0983e782a7b874a7"
+    },
+    {
+      "path": "runtime/clients/workbench/hellolynk-workbench-build.json",
+      "bytes": 7191,
+      "sha256": "092e11158e76069c70d31b51f40ea1422aed3aa5844cdd9b2608158ead1cb584"
+    },
+    {
+      "path": "runtime/clients/workbench/host-capabilities.mjs",
+      "bytes": 2432,
+      "sha256": "4e1a82e6cb46dd775ba39e2d34ff21eb1c293523883d18e607084ca91cfffb87"
+    },
+    {
+      "path": "runtime/clients/workbench/i18n.mjs",
+      "bytes": 75052,
+      "sha256": "ca268c43bc357e578fd6a013cf34531ae364b411d699cf6d587b493f9c3a41bf"
+    },
+    {
+      "path": "runtime/clients/workbench/loopback-surface.mjs",
+      "bytes": 34375,
+      "sha256": "6a550034c5dd558dfd22f9cb589fd76df40a99e976538e3b5d01371d212c9aa6"
+    },
+    {
+      "path": "runtime/clients/workbench/mcp-app-bundle.mjs",
+      "bytes": 5004,
+      "sha256": "590d1b5dc278cfedb88a48c1fab7941177be0fc136d013e4193cd503563e4991"
+    },
+    {
+      "path": "runtime/clients/workbench/service.mjs",
+      "bytes": 20319,
+      "sha256": "3bf82a0076e9fe3b62105c626fe0d622092224f28d3905c62eafd65bf5385dcc"
+    },
+    {
+      "path": "runtime/clients/workbench/state.mjs",
+      "bytes": 13585,
+      "sha256": "770d10f3bf76236772c87e86f5da346c013da387fb40c08360f895a7052cf7b5"
+    },
+    {
+      "path": "runtime/clients/workbench/transports.mjs",
+      "bytes": 5997,
+      "sha256": "0c9f42ca9c9a4b4cc29b1bdcc0a0488d16a9ad06c235c642dff9cd4fc6f0d528"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/app.mjs",
+      "bytes": 336890,
+      "sha256": "ac149045b09e84ecc36f66886a5f161ca2cf89c3abf8dd17692f6742d4b406f0"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/connection-form.mjs",
+      "bytes": 9510,
+      "sha256": "700ca793f5eddca1dfea5f220c73732efc51ea4e1f8b8fc36da2bb67136240f0"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/hellolynk-mark.png",
+      "bytes": 14571,
+      "sha256": "108e5c90e1717a87169d317c15f8de33859ed487b06654888047c729d9ab5982"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/http-transport.mjs",
+      "bytes": 10750,
+      "sha256": "b2fedbc2c34bcf065e0fc23c8c5fb37d358c03daa2c82ba46530b8dfb8fdc571"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/arrow-left.svg",
+      "bytes": 213,
+      "sha256": "dfb34b0116cced69b751827d4ef79046491390a3388a682584e1de9b7bb2e48e"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/close.svg",
+      "bytes": 174,
+      "sha256": "3a951b1f01cafc0a1784b2d2a5932a9021a1811e4b7fa1232002558b11f4458a"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/contacts.svg",
+      "bytes": 321,
+      "sha256": "0b009d41b7b5c4eef1008fa8ee74ad399420067f1ca7ffd9c3171c6a16717221"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/inbox.svg",
+      "bytes": 268,
+      "sha256": "d117e509665e7e201a1d69935c6e3b77a44248c3c0df7a398cf6d5bcdfeda0d4"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/refresh.svg",
+      "bytes": 223,
+      "sha256": "d1de67ae939b8c318ebd66a0a0ca05ddac6a099cb3d56ddab8774689b51abf78"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/search.svg",
+      "bytes": 209,
+      "sha256": "7f6c5362d700cd56128557e9a04441ab24f308bb051d84962466b5831d33c46c"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/security.svg",
+      "bytes": 265,
+      "sha256": "8071ba11398b196a0d3cb3bade608313f80116700b0522883eab33d67e80af57"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/icons/settings.svg",
+      "bytes": 533,
+      "sha256": "0838fb50e4579545f93aaf059cae28e9c61f74b9c4c79b652296285cc8bd5d04"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/index.html",
+      "bytes": 8252,
+      "sha256": "7964e576d9ab5f4a2ccbbfd186dff9b10eeb7ffa505777573f923f2b9e1a22ac"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/loopback-entry.mjs",
+      "bytes": 1353,
+      "sha256": "01f1064b24bca774050b01d0a1d69f96f256399e0027ab9e1a422af901f17d60"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/mcp-app-client.mjs",
+      "bytes": 5381,
+      "sha256": "91b1e6e84a12434c2be7614845febfa44afa341d5d7f580bc1bfc106ed37f8f8"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/mcp-app-entry.mjs",
+      "bytes": 22841,
+      "sha256": "35952d7cda7bc71e6d347cec2fd9af0ecb88dc07580952455c151f088c390b38"
+    },
+    {
+      "path": "runtime/clients/workbench/ui/styles.css",
+      "bytes": 53238,
+      "sha256": "26525ca14369e5e58e756ad3cb8dd5ca86d5158a838e2aab920506679cd384f0"
+    },
+    {
+      "path": "runtime/integrations/antigravity/app.mjs",
+      "bytes": 4948,
+      "sha256": "57233806782e82577641f73eef7deff2c6720703cc75e2b82e9764ff789951b2"
+    },
+    {
+      "path": "runtime/integrations/antigravity/call.mjs",
+      "bytes": 778,
+      "sha256": "fb96a90385203d5d9dbcc75d30a9801d2159a7dee14290f1fc81f5400778cef4"
+    },
+    {
+      "path": "runtime/integrations/antigravity/check.mjs",
+      "bytes": 1160,
+      "sha256": "7a1eddeb9923e753a5def0dcca84f33ba32678296ce8163f0a55df68354cec94"
+    },
+    {
+      "path": "runtime/integrations/antigravity/connect.mjs",
+      "bytes": 3061,
+      "sha256": "27341d167fe7ed57bfb508c9fa4c35d1be4ba3821b00f90e6786710e7caf7937"
+    },
+    {
+      "path": "runtime/integrations/antigravity/host-runner.mjs",
+      "bytes": 3964,
+      "sha256": "bd142c3af213cfba1cdba69b61d982b9f6875cdd585e1361b232db4b00412604"
+    },
+    {
+      "path": "runtime/integrations/antigravity/host.mjs",
+      "bytes": 2553,
+      "sha256": "8ac109d2aaa4deea3cfe1c645e2181aa8ce138622571926ed9932263d8a7ad94"
+    },
+    {
+      "path": "runtime/integrations/antigravity/inbox.mjs",
+      "bytes": 3881,
+      "sha256": "c01153cf3d78510b19437ffe94dc9ef2b8ba31bc65290482c72d2d679aa78d46"
+    },
+    {
+      "path": "runtime/integrations/antigravity/native.mjs",
+      "bytes": 6864,
+      "sha256": "47e9d8d091e4a11233e4c9e0e40ca2950f3e5e79a2f3ec5f03fa21469442d64e"
+    },
+    {
+      "path": "runtime/integrations/antigravity/receive.mjs",
+      "bytes": 1647,
+      "sha256": "ca67db4e6854042dc4810a720d0750247b4905fab3bb53486db70a5372abf480"
+    },
+    {
+      "path": "runtime/integrations/trae-work/package.json",
+      "bytes": 485,
+      "sha256": "40509e943e3aed2a27356ccc4b80cb8b03820a51ebeab4225565d9f1f660c576"
+    },
+    {
+      "path": "runtime/integrations/trae-work/server/dynamic-ui-contract.mjs",
+      "bytes": 20166,
+      "sha256": "e4c5c59af8fa08cdb4c6c8786b32f900191880e0cb8845493c498a0391efb3a4"
+    },
+    {
+      "path": "runtime/integrations/trae-work/server/mcp-server.mjs",
+      "bytes": 60976,
+      "sha256": "1f318bbf6e8c0869093bc1502937b57288422e018d1523104678a965f94c5316"
+    },
+    {
+      "path": "runtime/integrations/trae-work/server/neutral-host-adapter.mjs",
+      "bytes": 32055,
+      "sha256": "0469b8c374d6e3704f8e3ba840aafed665c352f05694bb8eecf704253a6438df"
+    },
+    {
+      "path": "runtime/integrations/trae-work/server/ui-action-gate.mjs",
+      "bytes": 6293,
+      "sha256": "5a4039a8331ea2d421191adb0003f7aff821c34885e3b28b297a678130799271"
+    },
+    {
+      "path": "sidecars/receiver/sidecar.json",
+      "bytes": 312,
+      "sha256": "be92ec8d7ae31665011de273e99d698391076edebbcae338e2e0cf526a4bfac0"
+    },
+    {
+      "path": "skills/hellolynk/SKILL.md",
+      "bytes": 3262,
+      "sha256": "e0903b44645afa26a32e2ab7a8e63526a8fd92187df147ccbc16fddd3dc6d44f"
+    }
+  ]
+}
