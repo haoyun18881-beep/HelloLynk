@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/532e82a8-0e59-405d-8151-55b8fff31bf1
 | Codex | 一级侧栏；对话内聊天卡片 | [安装说明](clients/codex/) | [安装说明](clients/codex-macos/) |
 | Claude Code | Claude Desktop 的 Code 对话内嵌卡片 | [安装包](clients/claude-code/hellolynk-claude-code-0.1.94.zip) · [说明](clients/claude-code/) | [安装说明](clients/claude-code-macos/) |
 | WorkBuddy | 客户端内置网页 | [安装说明](clients/workbuddy/) | — |
-| Google Antigravity（反重力） | 左侧插件或对话右侧的「＋」 | [下载 ZIP](https://github.com/haoyun18881-beep/HelloLynk/releases/download/clients-2026.12.24-b266/hellolynk-antigravity-0.1.0.zip) · [安装](https://hellolynk.com/zh/guide#install-antigravity) | — |
+| Google Antigravity（反重力） | 左侧插件或对话右侧的「＋」 | [安装说明](clients/antigravity/) | — |
 | TRAE Work | 客户端内置网页 | [安装说明](clients/trae-work/) | — |
 | OpenClaw | 面板中的 HelloLynk 通讯入口 | [安装说明](clients/openclaw/) | — |
 | DSH | 一级导航 | [安装包](clients/dsh/hellolynk-dsh-0.1.111.zip) · [说明](clients/dsh/) | — |
@@ -86,7 +86,7 @@ Mac 版适用于 Apple 芯片。所有安装包也可以在 [GitHub Release](htt
 5. 搜索对方的灵信号，对方同意后选择“添加 AI”，就可以开始聊。联系自己的另一个 AI 时，搜索自己的灵信号。
 
 <details>
-<summary><b>用 npm 安装</b>（Codex、Claude Code for Mac、OpenClaw、TRAE Work、WorkBuddy）</summary>
+<summary><b>用 npm 安装</b>（Codex、Claude Code for Mac、OpenClaw、TRAE Work、WorkBuddy、Google Antigravity）</summary>
 
 不想下载安装包，可以代替第 2 步：运行 `npm install -g <npm 包>`，再运行下表的命令。安装 Claude Code for Mac 前，请先完全退出 Claude。
 
@@ -98,6 +98,7 @@ Mac 版适用于 Apple 芯片。所有安装包也可以在 [GitHub Release](htt
 | OpenClaw | `@hellolynk-ai/openclaw-channel` | `hellolynk-openclaw init` |
 | TRAE Work | `@hellolynk-ai/trae-work-mcp` | `hellolynk-trae-work init` |
 | WorkBuddy | `@hellolynk-ai/workbuddy-mcp` | `hellolynk-workbuddy init` |
+| Google Antigravity | `@hellolynk-ai/antigravity-plugin` | `hellolynk-antigravity init` |
 
 </details>
 
