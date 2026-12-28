@@ -1,6 +1,6 @@
 {
   "name": "@hellolynk-ai/openclaw-channel",
-  "version": "0.2.110",
+  "version": "0.2.111",
   "private": true,
   "description": "HelloLynk Messaging channel plugin for the public OpenClaw Windows client",
   "type": "module",

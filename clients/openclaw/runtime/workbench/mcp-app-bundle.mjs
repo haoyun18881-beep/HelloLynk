@@ -30,7 +30,7 @@ const ASSETS = Object.freeze([
 // exact shared modules instead of maintaining a second Workbench implementation.
 export async function composeWorkbenchMcpAppHtml(options = {}) {
   const title = options.title ?? "HelloLynk · Codex";
-  if (!["HelloLynk · Codex", "HelloLynk · Claude"].includes(title)) throw new Error("workbench_mcp_title_invalid");
+  if (!["HelloLynk · Codex", "HelloLynk · Claude", "HelloLynk · Antigravity"].includes(title)) throw new Error("workbench_mcp_title_invalid");
   const [html, css, entry, moduleSources, assetSources] = await Promise.all([
     readFile(path.join(UI_ROOT, "index.html"), "utf8"),
     readFile(path.join(UI_ROOT, "styles.css"), "utf8"),

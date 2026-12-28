@@ -60,7 +60,7 @@ export async function readNativeReplyRoute(scope, message) {
 }
 
 export function nativeReplyRouteLocation(scope) {
-  if (!scope || !path.isAbsolute(scope.runtimeRoot || "") || !["codex", "claude-code", "dsh", "openclaw", "workbuddy", "cursor", "trae-work"].includes(scope.adapterId)) fail();
+  if (!scope || !path.isAbsolute(scope.runtimeRoot || "") || !["codex", "claude-code", "dsh", "openclaw", "workbuddy", "cursor", "trae-work", "antigravity"].includes(scope.adapterId)) fail();
   for (const key of ["region", "principalId", "delegateId"])
     if (typeof scope[key] !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,240}$/.test(scope[key])) fail();
   const root = path.resolve(scope.runtimeRoot);

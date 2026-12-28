@@ -1756,7 +1756,9 @@ function applicationResponse(action, value, requestBody = null) {
   }
   if (action === "appAuthorizedInboxRead") {
     assertExactKeys(value, ["message"]);
-    return { ok: true, message: validateAuthorizedInboxMessageDto(value.message) };
+    const { expiredCount, ...message } = value.message;
+    return { ok: true, message: validateAuthorizedInboxMessageDto(message),
+      ...(expiredCount === undefined ? {} : { expiredCount: assertNonNegativeInteger(expiredCount) }) };
   }
   if (action.startsWith("appAuthorizedInboxBatch")) {
     const operation = action.slice("appAuthorizedInboxBatch".length);

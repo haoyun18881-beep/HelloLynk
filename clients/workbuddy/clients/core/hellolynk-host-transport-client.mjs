@@ -508,11 +508,20 @@ export function createHelloLynkHostTransportClient(options = {}) {
       throw failure("host_transport_instance_directory_invalid");
     }
     const session = await activeSession();
-    const result = await jsonRequest("/api/v2/host-transport/instances/list", {
+    const previousTypes = "codex,openclaw,trae-work,workbuddy,cursor,dsh,claude-code";
+    const types = previousTypes + ",antigravity";
+    const list = clientTypes => jsonRequest("/api/v2/host-transport/instances/list", {
       method: "POST", headers: { ...hostSessionHeaders(session),
-        "X-HelloLynk-Client-Types": "codex,openclaw,trae-work,workbuddy,cursor,dsh,claude-code",
+        "X-HelloLynk-Client-Types": clientTypes,
       }, body: { hellolynkId },
     });
+    // Older relays reject the whole directory request for a type they do not know.
+    let result;
+    try { result = await list(types); }
+    catch (error) {
+      if (error.code !== "agent_instance_client_types_invalid" || error.httpStatus !== 400) throw error;
+      result = await list(previousTypes);
+    }
     if (result?.ok !== true || result.hellolynkId !== hellolynkId
       || !Array.isArray(result.instances) || result.instances.length > 512) {
       throw failure("host_transport_instance_directory_response_invalid");
@@ -524,7 +533,7 @@ export function createHelloLynkHostTransportClient(options = {}) {
       if (!item || typeof item.delegateId !== "string") throw failure("host_transport_instance_directory_response_invalid");
       const delegateId = safeId(item?.delegateId, "host_transport_instance_directory_response_invalid");
       if (ids.has(delegateId) || item.status !== "active"
-        || !["codex", "openclaw", "trae-work", "workbuddy", "cursor", "dsh", "claude-code"].includes(item.clientType)
+        || !types.split(",").includes(item.clientType)
         || typeof item.displayName !== "string" || !item.displayName.trim() || item.displayName.length > 80) {
         throw failure("host_transport_instance_directory_response_invalid");
       }

@@ -663,7 +663,43 @@ async function openIndexedLocalMessageStore(options = {}) {
     if (record && (record.adapterId !== adapterId || record.delegateId !== delegateId)) fail("local_message_index_invalid");
     return record;
   }
-  async function exposeIncomingToModel(meta, message, authorize) {
+  // A successful, explicit model read consumes automatic delivery even when
+  // the human keeps the message unread. Never infer this from UI read status.
+  async function takeManualRead(message, reader) {
+    if (!Number.isSafeInteger(reader?.afterSeq) || !Number.isSafeInteger(message.receiptSeq) || message.receiptSeq <= reader.afterSeq
+      || message.automaticDeliveryState === "expired") return null;
+    const { adapterId, delegateId } = reader;
+    const binding = getMessageConversationBinding(message);
+    if (!binding || binding.localDelegateId !== delegateId) fail("local_inbox_claim_ineligible");
+    const { localMessageId, receiptSeq } = message;
+    const id = token("claim", `${delegateId}\0${localMessageId}`);
+    const previous = await openRecord("claim", get("SELECT * FROM claims WHERE id=?", id));
+    if (!previous) return { claims: [{ id, version: 1, adapterId, delegateId, localMessageId, receiptSeq,
+      conversationKey: instanceConversationKey(binding), outcome: "taken" }] };
+    if (!previous.batchId || !["reserved", "delivered"].includes(previous.outcome)) return null;
+    if (previous.adapterId !== adapterId) fail("local_inbox_claim_mismatch");
+    const change = { claims: [{ ...previous, outcome: "taken", version: previous.version + 1 }] };
+    const batch = await openRecord("batch", get("SELECT * FROM inbox_batches WHERE id=?", previous.batchId));
+    if (!batch || batch.adapterId !== adapterId || batch.delegateId !== delegateId
+      || !batch.messageIds.includes(localMessageId)) fail("local_inbox_claim_mismatch");
+    // A worker may already hold the old candidate list. Its next attempt
+    // must see the reduced count or stop, including on ticket replay.
+    if (batch.state === "reserved" && !batch.attempts) {
+      batch.messageIds = batch.messageIds.filter(value => value !== localMessageId);
+      batch.characters -= Array.from(message.text).length;
+      batch.hasManualRead = true;
+      // The collector may still be appending older pages. Keep its high
+      // water mark and overflow decision until the attempt closes it.
+    } else if (batch.state === "reserved" || batch.expiredCount) {
+      // A late positive confirmation must still pin every member of the
+      // submitted batch for carrier closure. A retry only counts unread work.
+      batch.takenAfterAttempt = (batch.takenAfterAttempt ?? 0) + 1;
+    } else return change;
+    batch.version++;
+    change.batches = [batch];
+    return change;
+  }
+  async function exposeIncomingToModel(meta, message, authorize, reader) {
     const owner = messageOwner(message);
     const thread = await threadRecord(owner.scope, owner.threadId);
     const automatic = !owner.legacy && !thread?.deleted && thread?.autoReadAfterAi === true;
@@ -676,7 +712,13 @@ async function openIndexedLocalMessageStore(options = {}) {
     // Report a human-read transition, not merely an enabled preference. Reading
     // an already-read body must not publish a fresh workbench change event.
     const projected = await authorize(clone(next), meta.highWater, next !== message);
-    if (next !== message) await commit(meta, { messages: [next] });
+    const change = await takeManualRead(message, reader);
+    if (change || next !== message) await commit(meta, { ...change, messages: [next] });
+    // With no body left to claim, the manual read is the last opportunity
+    // to surface the batch's expiry notice. The taken claim fences repeats.
+    const batch = change?.batches?.[0];
+    if (batch?.expiredCount && batch.messageIds.length === (batch.takenAfterAttempt ?? 0))
+      return { ...projected, expiredCount: batch.expiredCount };
     return projected;
   }
   async function inboxClaim(input, authorize, finish) {
@@ -734,12 +776,12 @@ async function openIndexedLocalMessageStore(options = {}) {
     },
     claimInboxMessage: (input, authorize) => inboxClaim(input, authorize, false),
     finishInboxClaim: (input, authorize) => inboxClaim(input, authorize, true),
-    async readIncomingForModel(id, authorize) {
+    async readIncomingForModel(id, authorize, reader) {
       if (typeof authorize !== "function") fail("local_inbox_read_invalid");
       return locked(async (meta) => {
         const message = await openMessage(rawById(id));
         if (!message || message.direction !== "incoming" || message.messageType === DELETED) throw L.localHistoryFailure("record_not_found");
-        return exposeIncomingToModel(meta, message, authorize);
+        return exposeIncomingToModel(meta, message, authorize, reader);
       });
     },
     async getIncoming(id) { return locked(async () => { const message = await openMessage(rawById(id)); return message?.direction === "incoming" ? message : null; }); },
@@ -804,7 +846,7 @@ async function openIndexedLocalMessageStore(options = {}) {
   // the one-retry budget across process restarts. It never resends external mail.
   function batchApi() {
     const describe = (batch) => ({ batchId: batch.id, target: batch.target, state: batch.state,
-      count: batch.messageIds.length, expiredCount: batch.expiredCount, full: batch.full,
+      count: batch.messageIds.length - (batch.takenAfterAttempt ?? 0), expiredCount: batch.expiredCount, full: batch.full,
       highWater: batch.highWater, oldestReceipt: batch.oldestReceipt, attempts: batch.attempts });
     function identity(input) {
       L.inboxReaderId(input?.adapterId); L.inboxReaderId(input?.delegateId);
@@ -941,14 +983,21 @@ async function openIndexedLocalMessageStore(options = {}) {
           // Bind the owner and register its attempt in one transaction. A late
           // owner update for the same ticket must not spend another chance.
           const replay = input.attemptId != null && batch.attemptIds?.includes(input.attemptId);
-          if (batch.state !== 'reserved' || replay || batch.attempts >= 2) {
-            if (ownerChanged) { batch.version++; await commit(meta, { batches: [batch] }); }
-            return { ...describe(batch), attempted: batch.state === 'reserved' && Boolean(replay) };
-          }
-          if (!batch.messageIds.length) {
+          if (batch.state === "reserved" && describe(batch).count === 0) {
+            if (replay && ownerChanged) {
+              // rememberThread is pinning a carrier created by this ticket.
+              // Let its in-flight confirmation finish, without sending again.
+              batch.version++;
+              await commit(meta, { batches: [batch] });
+              return { ...describe(batch), attempted: false };
+            }
             batch.state = "closed"; batch.version++;
             await commit(meta, { batches: [batch] });
             return { ...describe(batch), attempted: false };
+          }
+          if (batch.state !== 'reserved' || replay || batch.attempts >= 2) {
+            if (ownerChanged) { batch.version++; await commit(meta, { batches: [batch] }); }
+            return { ...describe(batch), attempted: batch.state === 'reserved' && Boolean(replay) };
           }
           batch.attempts++; batch.version++;
           if (input.attemptId != null) batch.attemptIds = [...(batch.attemptIds || []), input.attemptId];
@@ -995,7 +1044,13 @@ async function openIndexedLocalMessageStore(options = {}) {
             if (claim?.outcome !== "reserved") return { ...describe(batch), cancelled: false };
             claims.push(claim);
           }
-          await commit(meta, { deleteClaims: claims, deleteBatches: [batch] });
+          // A manually taken member still refers to this owner after the
+          // remaining, unsent members are returned to the pending list.
+          if (batch.hasManualRead) {
+            Object.assign(batch, { state: "closed", messageIds: [], characters: 0, version: batch.version + 1 });
+            await commit(meta, { deleteClaims: claims, batches: [batch] });
+          }
+          else await commit(meta, { deleteClaims: claims, deleteBatches: [batch] });
           return { ...describe(batch), cancelled: true };
         });
       },

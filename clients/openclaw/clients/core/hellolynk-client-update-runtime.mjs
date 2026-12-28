@@ -14,7 +14,7 @@ import { pruneInstalledReleases } from "./hellolynk-release-retention.mjs";
 const SELF = fileURLToPath(import.meta.url);
 const HASH = /^[a-f0-9]{64}$/;
 const VERSION = /^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.+-]+)?$/;
-const NAMES = { codex: "@hellolynk-ai/codex-plugin", openclaw: "@hellolynk-ai/openclaw-channel", "trae-work": "@hellolynk-ai/trae-work-mcp", workbuddy: "@hellolynk-ai/workbuddy-mcp", dsh: "hellolynk-dsh-local-connect", "claude-code": "@hellolynk-ai/claude-code-mcp" };
+const NAMES = { codex: "@hellolynk-ai/codex-plugin", openclaw: "@hellolynk-ai/openclaw-channel", "trae-work": "@hellolynk-ai/trae-work-mcp", workbuddy: "@hellolynk-ai/workbuddy-mcp", dsh: "hellolynk-dsh-local-connect", "claude-code": "@hellolynk-ai/claude-code-mcp", antigravity: "@hellolynk-ai/antigravity-plugin" };
 const CONTRACT = "hellolynk-client-update-runtime-v1";
 const STAGES = ["idle", "applying", "applied", "failed"];
 const MAX_LEASES = 128;

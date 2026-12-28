@@ -15,15 +15,15 @@
     "locales": [
       {
         "locale": "zh-CN",
-        "keyCount": 540,
-        "keySetSha256": "1c4614d91cd0a6d9ce6cceb18b04b2e8563d06ebbdf5c4f1e7ac9d36fb0b404c",
-        "catalogSha256": "a704f96e3949172b72c172cfc04babe10bcb0c441addd1f5c237d66bc5ae7d71"
+        "keyCount": 541,
+        "keySetSha256": "d4ef28255cef3642ce3924b10cfb834a4182601c02f69ccc491c1f2eba24058e",
+        "catalogSha256": "1ac65b98ee14107ce49e7f98005d7b7d38a0da93cb3be1ceb1061de8a68fc0d0"
       },
       {
         "locale": "en",
-        "keyCount": 540,
-        "keySetSha256": "1c4614d91cd0a6d9ce6cceb18b04b2e8563d06ebbdf5c4f1e7ac9d36fb0b404c",
-        "catalogSha256": "811b386234faf114c8f140c4e15ea1a2edac73946cc460d35f3e8ae5c6a592ca"
+        "keyCount": 541,
+        "keySetSha256": "d4ef28255cef3642ce3924b10cfb834a4182601c02f69ccc491c1f2eba24058e",
+        "catalogSha256": "1faf36e13654fa4653de3e05b71146181927d2c17438007ee418acbb4c6a15b5"
       }
     ]
   },
@@ -64,8 +64,8 @@
     {
       "path": "contract.mjs",
       "sourcePath": "clients/workbench/contract.mjs",
-      "bytes": 68501,
-      "sha256": "20648c3ed8e20b984b698010855414f8d4acaf0e2ade53b997b5582a85d90a08"
+      "bytes": 68516,
+      "sha256": "f42a3079b2a4718c04e43bda28812e1d9508074d86aa004f0983e782a7b874a7"
     },
     {
       "path": "host-capabilities.mjs",
@@ -76,8 +76,8 @@
     {
       "path": "i18n.mjs",
       "sourcePath": "clients/workbench/i18n.mjs",
-      "bytes": 74944,
-      "sha256": "b1dfdd039f491db8aaac075bd955aaf9453afaeddbb81740e1cb70723b1cfcea"
+      "bytes": 75052,
+      "sha256": "ca268c43bc357e578fd6a013cf34531ae364b411d699cf6d587b493f9c3a41bf"
     },
     {
       "path": "loopback-surface.mjs",
@@ -88,8 +88,8 @@
     {
       "path": "mcp-app-bundle.mjs",
       "sourcePath": "clients/workbench/mcp-app-bundle.mjs",
-      "bytes": 4976,
-      "sha256": "48fb8224cbaa7f78a386a79b2dba761f4de6c4b83b16032f7f96bd9783e172e4"
+      "bytes": 5004,
+      "sha256": "590d1b5dc278cfedb88a48c1fab7941177be0fc136d013e4193cd503563e4991"
     },
     {
       "path": "service.mjs",

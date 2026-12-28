@@ -2,16 +2,16 @@
   "contract": "hellolynk-private-client-release-v1",
   "client": "dsh",
   "distribution": "public-authorized-release",
-  "version": "0.1.111",
+  "version": "0.1.112",
   "license": "PolyForm-Shield-1.0.0",
   "installEntry": "scripts/install.mjs",
   "setupEntry": "dist/package/runtime/connect/bin/hellolynk-client-setup.mjs",
   "artifact": {
-    "path": "hellolynk-dsh-0.1.111.zip",
-    "bytes": 2882132,
-    "sha256": "923f255b8f1175e2a055a80721c7ed72cf230dea62a2347be1eeda0395035040"
+    "path": "hellolynk-dsh-0.1.112.zip",
+    "bytes": 2893373,
+    "sha256": "60e6dfbbe3051ca218817b19f84dfc56e78844df46056594854fdf6a769fefd0"
   },
-  "packageManifestSha256": "280f7efaa50f634d1f29e95591b104f6172e223551b49d591b13fd5327983f0d",
-  "previousPackageManifestSha256": "0c8b29d739289d094ef188fa430515f69fb5b2ef8c9208e3941a5e96738e6a5b",
-  "connectPackManifestSha256": "282b52ab61b36aa258249d20a44070dd0b5d60c2c18109321ce016318b7ba785"
+  "packageManifestSha256": "1f01a23ca2d6191806cc35fc04c111318399600289f1dcef245e882aa670ee12",
+  "previousPackageManifestSha256": "280f7efaa50f634d1f29e95591b104f6172e223551b49d591b13fd5327983f0d",
+  "connectPackManifestSha256": "e6104138951d2d2f528824204d9facd422a7d675f9cc3d0930c5f044a953d38c"
 }

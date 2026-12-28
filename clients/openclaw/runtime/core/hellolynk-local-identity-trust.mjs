@@ -9,7 +9,7 @@ import runtimeSafety from "./hellolynk-runtime-safety.cjs";
 
 export const LOCAL_IDENTITY_PROOF_PATH = "/host/v1/local-identity-proof";
 export const LOCAL_IDENTITY_PROOF_CONTRACT = "hellolynk-local-identity-proof-v1";
-const CLIENT_METHODS = Object.freeze({ codex: "Codex", openclaw: "OpenClaw", "trae-work": "TraeWork", workbuddy: "WorkBuddy", cursor: "Cursor", dsh: "Dsh", "claude-code": "ClaudeCode" });
+const CLIENT_METHODS = Object.freeze({ codex: "Codex", openclaw: "OpenClaw", "trae-work": "TraeWork", workbuddy: "WorkBuddy", cursor: "Cursor", dsh: "Dsh", "claude-code": "ClaudeCode", antigravity: "Antigravity" });
 const fail = () => Object.assign(new Error("local_identity_proof_invalid"), { code: "local_identity_proof_invalid" });
 function exact(value, fields) {
   if (!value || typeof value !== "object" || Array.isArray(value)

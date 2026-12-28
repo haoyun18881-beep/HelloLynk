@@ -206,6 +206,10 @@ export async function prepareModelInboxInvocation(adapter, { name, args = {}, ca
     if (!value || value.isError || value.ok === false || value.structuredContent?.ok === false) return value;
     const detail = { scope: "current",
       ...(last?.nextCursor != null ? { nextCursor: last.nextCursor } : {}) };
+    if (operation === "read" && last?.expiredCount > 0) {
+      detail.expiredCount = last.expiredCount;
+      detail.notice = `另有 ${last.expiredCount} 条较早来信超出单次读取上限，未处理。`;
+    }
     if (operation === "count" && last) Object.assign(detail, {
       humanUnreadCount: last.humanUnreadCount, aiPendingCount: last.aiPendingCount,
     });

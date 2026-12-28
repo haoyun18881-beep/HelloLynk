@@ -158,7 +158,7 @@ function nativeAddressingError(error, attempt = null) {
     recipient_e2ee_device_offline: "接收端当前未连接，请本人打开对应客户端。",
     e2ee_prekey_claim_rate_limited: "这两端的加密准备名额暂时已用满，需要等待释放，不要连续重试。",
     relay_request_body_too_large: "中继入口拒绝了过大的请求，正文未发送。",
-    native_target_unsupported_or_unavailable: "这个 AI 当前不支持指定原对话，或接收入口不可用。",
+    native_target_unsupported_or_unavailable: "当前无法确认对方的指定对话，本次没有发送。",
     native_target_unavailable: "指定对话已归档、删除或当前不能接收。",
     native_target_title_not_unique: "未发出：接收端没有找到唯一可用的同名对话。请核对完整标题；对方客户端没打开时也会这样。",
     native_target_title_required: "未发出：给其他账号的 AI 指定对话时，请填完整标题。",

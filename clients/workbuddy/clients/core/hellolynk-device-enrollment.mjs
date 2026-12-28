@@ -8,7 +8,7 @@ import { createNeutralHostInstallationStore, defaultNeutralHostStoreRoot, writeN
 import { createHostProtectedStore } from "./hellolynk-host-protected-store.mjs";
 import runtimeSafety from "./hellolynk-runtime-safety.cjs";
 
-const CLIENT_TYPES = new Set(["codex", "openclaw", "trae-work", "workbuddy", "cursor", "dsh", "claude-code"]);
+const CLIENT_TYPES = new Set(["codex", "openclaw", "trae-work", "workbuddy", "cursor", "dsh", "claude-code", "antigravity"]);
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{2,127}$/;
 const REQUEST = /^devreq_[a-f0-9]{48}$/;
 const PROOF = /^[A-Za-z0-9_-]{43}$/;

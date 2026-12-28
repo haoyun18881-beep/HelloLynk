@@ -2,13 +2,13 @@
   "contract": "hellolynk-private-client-release-v1",
   "client": "claude-code-macos",
   "distribution": "public-authorized-release",
-  "version": "0.1.94-macos.1",
+  "version": "0.1.95-macos.1",
   "license": "PolyForm-Shield-1.0.0",
   "installEntry": "install.mjs",
   "artifact": {
-    "path": "hellolynk-claude-code-macos-0.1.94-macos.1.zip",
-    "bytes": 750975,
-    "sha256": "3919415035e793b16bd0e73812c4261491a6fe5c7c0563cf1ecc890d78501e91"
+    "path": "hellolynk-claude-code-macos-0.1.95-macos.1.zip",
+    "bytes": 754832,
+    "sha256": "a5d5ead04b898e358e4862e319460f4c8047d8497ee1373cbe379558dd5b540f"
   },
-  "packageManifestSha256": "20c8699f50dc1f8d79d83fbe6f483fc2fa85c3a0833c3611157b95cd8fa1e770"
+  "packageManifestSha256": "604afe45c7f806539e5db25b4b7774cc9b64f4305beb40d924e7d05a05289bc3"
 }

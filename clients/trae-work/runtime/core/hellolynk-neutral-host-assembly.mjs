@@ -45,7 +45,7 @@ export const HELLOLYNK_NEUTRAL_HOST_ASSEMBLY_CONTRACT = "hellolynk-neutral-host-
 const ACCOUNT_TARGETS = new Set(["account", "devices", "keys"]);
 const ADAPTER_DISPLAY_NAMES = Object.freeze({
   codex: "Codex", openclaw: "OpenClaw", "trae-work": "TRAE Work",
-  workbuddy: "WorkBuddy", cursor: "Cursor", dsh: "DSH", "claude-code": "Claude Code",
+  workbuddy: "WorkBuddy", cursor: "Cursor", dsh: "DSH", "claude-code": "Claude Code", antigravity: "Antigravity",
 });
 const WINDOWS_ACCOUNT_LAUNCH_ACK = "hellolynk-account-opened";
 

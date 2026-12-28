@@ -2,6 +2,7 @@ param(
   [Parameter(Mandatory = $true)]
   [ValidateSet(
     "Issue", "Load", "Revoke", "Rotate", "Status", "DisconnectLocalClient",
+    "ResolveAntigravityNeutralBinding", "VerifyAntigravityNeutralBinding",
     "SaveCodexNeutralBinding", "ResolveCodexNeutralBinding", "VerifyCodexNeutralBinding", "RemoveCodexNeutralBinding", "ReplaceCodexNeutralBinding", "MigrateCodexNeutralBinding",
     "SaveOpenClawNeutralBinding", "ResolveOpenClawNeutralBinding", "VerifyOpenClawNeutralBinding", "RemoveOpenClawNeutralBinding", "MigrateOpenClawNeutralBinding",
     "SaveTraeWorkNeutralBinding", "ResolveTraeWorkNeutralBinding", "VerifyTraeWorkNeutralBinding", "RemoveTraeWorkNeutralBinding", "MigrateTraeWorkNeutralBinding",
@@ -1631,6 +1632,7 @@ function Write-Result($Value) {
 try {
   if (-not $StoreRoot) { Fail 'host_protected_store_root_unavailable' }
   $verificationCommands = @(
+    'ResolveAntigravityNeutralBinding', 'VerifyAntigravityNeutralBinding',
     'LoadDeviceEnrollment',
     'Status',
     'VerifyCodexNeutralBinding', 'VerifyOpenClawNeutralBinding',
@@ -1640,7 +1642,7 @@ try {
     'ResolveCodexNeutralBinding', 'ResolveOpenClawNeutralBinding', 'ResolveTraeWorkNeutralBinding',
     'ResolveWorkBuddyNeutralBinding', 'ResolveClaudeCodeNeutralBinding', 'ResolveCursorNeutralBinding', 'ResolveDshNeutralBinding'
   )
-  $readOnlyBindingResolution = $VerifyOnly -and [string]$Command -match '^Resolve(?:Codex|OpenClaw|TraeWork|WorkBuddy|ClaudeCode|Cursor|Dsh)NeutralBinding$'
+  $readOnlyBindingResolution = $VerifyOnly -and [string]$Command -match '^Resolve(?:Codex|OpenClaw|TraeWork|WorkBuddy|ClaudeCode|Cursor|Dsh|Antigravity)NeutralBinding$'
   $verificationMode = [string]$Command -match '^Verify' -or
     ($VerifyOnly -and [string]$Command -in @('Status', 'LoadDeviceEnrollment')) -or $readOnlyBindingResolution
   if ($VerifyOnly -and -not ($verificationCommands -contains [string]$Command)) {
@@ -1890,7 +1892,7 @@ try {
       }
     }
 
-    $bindingVerification = [string]$Command -match '^Verify(?:Codex|OpenClaw|TraeWork|WorkBuddy|ClaudeCode|Cursor|Dsh)NeutralBinding$'
+    $bindingVerification = [string]$Command -match '^Verify(?:Codex|OpenClaw|TraeWork|WorkBuddy|ClaudeCode|Cursor|Dsh|Antigravity)NeutralBinding$'
     $operationCommand = switch ([string]$Command) {
       'VerifyCodexNeutralBinding' { 'ResolveCodexNeutralBinding' }
       'VerifyOpenClawNeutralBinding' { 'ResolveOpenClawNeutralBinding' }
@@ -1899,6 +1901,7 @@ try {
       'VerifyClaudeCodeNeutralBinding' { 'ResolveClaudeCodeNeutralBinding' }
       'VerifyCursorNeutralBinding' { 'ResolveCursorNeutralBinding' }
       'VerifyDshNeutralBinding' { 'ResolveDshNeutralBinding' }
+      'VerifyAntigravityNeutralBinding' { 'ResolveAntigravityNeutralBinding' }
       'RestoreDshNeutralBinding' { 'MigrateDshNeutralBinding' }
       default { [string]$Command }
     }
@@ -1910,6 +1913,7 @@ try {
           'trae-work' = 'traeWorkNeutralBindings'; 'workbuddy' = 'workBuddyNeutralBindings'
           'claude-code' = 'claudeCodeNeutralBindings'
           'cursor' = 'cursorNeutralBindings'; 'dsh' = 'dshNeutralBindings'
+          'antigravity' = $null
         }
         $client = [string]$inputRecord.client
         if (-not $fields.ContainsKey($client)) { Fail 'workbench_account_client_invalid' }
@@ -1923,11 +1927,14 @@ try {
           }
         }
         $field = $fields[$client]
-        $store.$field = @()
+        if ($field) { $store.$field = @() }
         Write-Store $path $store $root $sid
         Write-Result ([PSCustomObject]@{ disconnected = $true; client = $client })
       }
       'Issue' {
+        if ($inputRecord.adapterId -ceq 'antigravity' -and @($store.capabilities | Where-Object {
+          $_.adapterId -ceq 'antigravity' -and $_.state -ceq 'active'
+        }).Count -gt 0) { Fail 'neutral_antigravity_capability_ambiguous' }
         if (Test-AuthorizationIdUsed $store $root 'capability' $inputRecord.capabilityId) {
           Fail 'host_capability_id_conflict'
         }
@@ -2504,6 +2511,15 @@ try {
           if (-not (Test-DshNeutralBindingEqual $existing[0] $inputRecord)) { Fail 'neutral_dsh_binding_invalid' }
         } else { $store.dshNeutralBindings = @($store.dshNeutralBindings) + @($inputRecord); Write-Store $path $store $root $sid }
         Write-Result ([PSCustomObject]@{ binding = $inputRecord })
+      }
+      'ResolveAntigravityNeutralBinding' {
+        $active = @($store.capabilities | Where-Object {
+          [string]$_.adapterId -ceq 'antigravity' -and [string]$_.state -ceq 'active'
+        })
+        if ($active.Count -eq 0) { Fail 'neutral_antigravity_binding_configuration_required' }
+        if ($active.Count -ne 1) { Fail 'neutral_antigravity_capability_ambiguous' }
+        $record = if ($bindingVerification) { Get-PublicCapabilityRecord $active[0] } else { $active[0] }
+        Write-Result ([PSCustomObject]@{ record = $record })
       }
       'ResolveDshNeutralBinding' {
         $bindings = @($store.dshNeutralBindings | Where-Object adapterId -CEQ 'dsh')

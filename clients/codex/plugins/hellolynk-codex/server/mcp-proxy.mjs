@@ -35,7 +35,7 @@ export async function runMcpProxy(options = {}) {
         && !options.createNeutralProduction && !options.hostLauncher && !options.discoverNeutralHost
         && !options.requestNeutralHost));
     let nativeTasks = null;
-    let nativeCallerThreadId = null;
+    let activeClient = null;
     let proxyClosed = false;
     let nativeTransition = Promise.resolve();
     const startNativeTasks = async (executorMetadata = null) => {
@@ -55,20 +55,31 @@ export async function runMcpProxy(options = {}) {
           process.stderr.write(`${JSON.stringify({ operation: "native_caller_cache", error: safeCode(error) })}\n`);
         }
       }
-      if (nativeCallerThreadId && observedThreadId && nativeCallerThreadId !== observedThreadId) {
+      if (nativeTasks && observedThreadId && (activeClient?.needsCallerRefresh || activeClient?.callerThreadId !== observedThreadId)) {
         // A long-lived MCP process may serve several legitimate Codex tasks.
         // Finish the old worker before adopting the next executor-owned context.
         await nativeTasks?.close();
         nativeTasks = null;
-        nativeCallerThreadId = null;
+        activeClient = null;
       }
       if (proxyClosed) return;
       if (!nativeTasks) {
         const client = options.nativeTaskClient === undefined
-          ? (options.createNativeTaskClient || createNativeTaskClient)({ env: options.env || process.env, executorMetadata, registeredCallerThreadId })
+          ? (options.createNativeTaskClient || createNativeTaskClient)({ env: options.env || process.env, executorMetadata,
+            registeredCallerThreadId, async *pendingOrigins(scope) {
+              let cursor = 0;
+              while (!proxyClosed) {
+                const page = await neutralAdapter.listPendingMessages({ cursor });
+                const current = await neutralAdapter.nativeTaskScope();
+                if (proxyClosed || Object.keys(scope).some(key => scope[key] !== current?.[key])) return;
+                yield* page.messages;
+                if (!Number.isSafeInteger(page.nextCursor) || page.nextCursor <= cursor) return;
+                cursor = page.nextCursor;
+              }
+            } })
           : options.nativeTaskClient;
         if (!client) return;
-        nativeCallerThreadId = observedThreadId || client.callerThreadId;
+        activeClient = client;
         nativeTasks = (options.createNativeTaskRuntime || createNativeTaskRuntime)({ adapter: neutralAdapter, native: client });
       }
       await nativeTasks.start();
@@ -94,8 +105,8 @@ export async function runMcpProxy(options = {}) {
           await rememberNativeReplyRoute(scope, { ...message, threadId: context.threadId });
         },
         onProtocolReady: async () => {
-          await neutralAdapter.prewarm();
-          await queueNativeStart().catch(() => {});
+          try { await neutralAdapter.prewarm(); }
+          finally { await queueNativeStart().catch(() => {}); }
         },
         onExecutorToolCall: (metadata) => queueNativeStart(metadata),
         ...(workbenchCandidate ? { workbenchCandidate } : {}),

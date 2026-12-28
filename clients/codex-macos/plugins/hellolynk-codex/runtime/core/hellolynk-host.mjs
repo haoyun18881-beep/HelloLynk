@@ -1549,6 +1549,7 @@ function workbenchClientType(adapterId) {
   if (value === "cursor") return "cursor";
   if (value === "dsh") return "dsh";
   if (value === "claude-code") return "claude-code";
+  if (value === "antigravity") return "antigravity";
   if (value === "openclaw") return "openclaw";
   if (["trae-work", "trae_work", "traework"].includes(value)) return "trae-work";
   if (["workbuddy", "work-buddy"].includes(value)) return "workbuddy";
@@ -1653,8 +1654,18 @@ function applicationResponse(action, value, requestBody = null) {
       return { ok: true, allowed: true };
     }
     if (operation === "pending") {
-      return applicationResponse("appAuthorizedInboxPendingQuery", { messages: value.messages.map(({ receiptSeq, ...message }) => message),
-        nextCursor: value.nextCursor ?? null }, {});
+      const result = applicationResponse("appAuthorizedInboxPendingQuery", {
+        messages: value.messages.map(({ receiptSeq, batchId, ...message }) => message),
+        nextCursor: value.nextCursor ?? null,
+      }, {});
+      // Keep reservation ids on the conversation-scoped response only.
+      for (const [index, message] of result.messages.entries()) {
+        const id = value.messages[index].batchId;
+        if (id === undefined) continue;
+        if (typeof id !== "string" || !/^inbatch_[a-f0-9]{48}$/.test(id)) throw codeError("host_app_response_invalid");
+        message.batchId = id;
+      }
+      return result;
     }
     const actions = { list: "appAuthorizedInboxMessages", read: "appAuthorizedInboxRead", claim: "appAuthorizedInboxClaim" };
     return applicationResponse(actions[operation], value, requestBody.query);
@@ -1745,7 +1756,9 @@ function applicationResponse(action, value, requestBody = null) {
   }
   if (action === "appAuthorizedInboxRead") {
     assertExactKeys(value, ["message"]);
-    return { ok: true, message: validateAuthorizedInboxMessageDto(value.message) };
+    const { expiredCount, ...message } = value.message;
+    return { ok: true, message: validateAuthorizedInboxMessageDto(message),
+      ...(expiredCount === undefined ? {} : { expiredCount: assertNonNegativeInteger(expiredCount) }) };
   }
   if (action.startsWith("appAuthorizedInboxBatch")) {
     const operation = action.slice("appAuthorizedInboxBatch".length);

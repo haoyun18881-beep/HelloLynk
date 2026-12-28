@@ -5,7 +5,7 @@ import { inflateRawSync } from "node:zlib";
 import { withNeutralHostStoreLock } from "./hellolynk-neutral-host-installation-store.mjs";
 
 const CATALOG = "https://hellolynk.com/downloads/clients.json";
-export const CLIENT_UPDATE_CLIENTS = Object.freeze(["codex", "openclaw", "trae-work", "workbuddy", "dsh", "claude-code"]);
+export const CLIENT_UPDATE_CLIENTS = Object.freeze(["codex", "openclaw", "trae-work", "workbuddy", "dsh", "claude-code", "antigravity"]);
 export const MAC_CLIENT_VERSION = /^\d+\.\d+\.\d+-macos\.[1-9]\d*$/u;
 const HOUR = 3_600_000;
 const MAX_ARTIFACT = 64 * 1024 * 1024;

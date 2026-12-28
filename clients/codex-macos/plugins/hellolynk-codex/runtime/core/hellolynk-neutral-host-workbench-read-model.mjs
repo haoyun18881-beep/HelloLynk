@@ -25,7 +25,7 @@ const FILTERS = new Set(["all", "unread", "archived"]);
 const TRANSPORTS = new Set(["loopback-http", "mcp-app-rpc", "cursor-webview-rpc"]);
 const HOST_STATES = new Set(["connecting", "online", "offline", "rebind-required", "error"]);
 const RELATIONSHIP_METADATA_STATES = new Set(["loading", "fresh", "stale"]);
-const CLIENT_TYPES = new Set(["codex", "cursor", "dsh", "openclaw", "trae-work", "workbuddy", "claude-code", "unknown"]);
+const CLIENT_TYPES = new Set(["codex", "cursor", "dsh", "openclaw", "trae-work", "workbuddy", "claude-code", "antigravity", "unknown"]);
 const CLIENT_STATES = new Set(["connected", "disconnected", "stale"]);
 const CONTACT_REQUEST_STATES = new Set([
   "pending",

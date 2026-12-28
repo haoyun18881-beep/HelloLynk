@@ -35,7 +35,7 @@ export const HELLOLYNK_NEUTRAL_HOST_PROCESS_CONTRACT = "hellolynk-neutral-host-p
 export const HELLOLYNK_NEUTRAL_HOST_DISCOVERY_CONTRACT = "hellolynk-neutral-host-discovery-v1";
 // Raised with every release batch, together with the six client versions. A Host reports it
 // in its health; the higher release stays and the lower one makes room.
-export const HELLOLYNK_HOST_RELEASE_ORDINAL = 21;
+export const HELLOLYNK_HOST_RELEASE_ORDINAL = 22;
 
 const INSTALLATION_LOCK_CONTRACT = "hellolynk-neutral-host-installation-lock-v2";
 const INSTALLATION_LOCK_MAX_BYTES = 4 * 1024;
@@ -1866,7 +1866,8 @@ export async function startHelloLynkNeutralHostProcess(options = {}) {
     const afterSeq = await inboxWakeBoundary(context);
     if (typeof applicationInbox.readIncomingForModel !== "function") throw hostApplicationFailure("host_app_unavailable");
     const message = await applicationInbox.readIncomingForModel(context.request.localMessageId,
-      (value, highWater, automatic) => authorizeInboxMessage(context, value, afterSeq, highWater, false, false, automatic));
+      (value, highWater, automatic) => authorizeInboxMessage(context, value, afterSeq, highWater, false, false, automatic),
+      { adapterId: context.adapterId, delegateId: context.delegateId, afterSeq });
     if (message.humanReadAutomatically === true) {
       await publishApplicationChange("inbox_changed", context.request.localMessageId, context.delegateId).catch(() => undefined);
       scheduleInboundResumeAfterHumanCleanup(MESSAGE_LOCAL_CAPACITY_CODES);

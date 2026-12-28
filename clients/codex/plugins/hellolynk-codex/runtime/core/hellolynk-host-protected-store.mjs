@@ -32,6 +32,7 @@ export const HELLOLYNK_WORKBUDDY_NEUTRAL_BINDING_CONTRACT = "hellolynk-workbuddy
 export const HELLOLYNK_CLAUDE_CODE_NEUTRAL_BINDING_CONTRACT = "hellolynk-claude-code-neutral-binding-v1";
 export const HELLOLYNK_CURSOR_NEUTRAL_BINDING_CONTRACT = "hellolynk-cursor-neutral-binding-v1";
 export const HELLOLYNK_DSH_NEUTRAL_BINDING_CONTRACT = "hellolynk-dsh-neutral-binding-v1";
+export const ANTIGRAVITY_BINDING = "hellolynk-antigravity-neutral-binding-v1";
 export const HELLOLYNK_CODEX_NEUTRAL_EXACT_SCOPES = Object.freeze([
   "app-data:authorized-messaging",
   "app-data:changes-read",
@@ -75,6 +76,7 @@ export const HELLOLYNK_TRAE_WORK_NEUTRAL_EXACT_SCOPES = Object.freeze([
 export const HELLOLYNK_WORKBUDDY_NEUTRAL_EXACT_SCOPES = Object.freeze([
   ...HELLOLYNK_TRAE_WORK_NEUTRAL_EXACT_SCOPES,
 ]);
+export const ANTIGRAVITY_SCOPES = HELLOLYNK_TRAE_WORK_NEUTRAL_EXACT_SCOPES;
 export const HELLOLYNK_CLAUDE_CODE_NEUTRAL_EXACT_SCOPES = Object.freeze([
   ...HELLOLYNK_WORKBUDDY_NEUTRAL_EXACT_SCOPES,
 ]);
@@ -134,6 +136,7 @@ const NEUTRAL_BINDING_READ = /^(Resolve|Verify)(Codex|OpenClaw|TraeWork|WorkBudd
 const PERSISTENT_CREDENTIAL_EXPIRES_AT = 253402300799999;
 const LEGACY_CREDENTIAL_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
 const READ_ONLY_COMMANDS = new Set([
+  "ResolveAntigravityNeutralBinding", "VerifyAntigravityNeutralBinding",
   "LoadDeviceEnrollment",
   "Status", "VerifyCodexNeutralBinding", "VerifyOpenClawNeutralBinding",
   "VerifyTraeWorkNeutralBinding", "VerifyWorkBuddyNeutralBinding",
@@ -972,8 +975,32 @@ export function createHostProtectedStore(options = {}) {
     return deserializeTransportCredential(result?.record, installation, clock(), { allowExpired: false });
   }
 
+  // The desktop sidecar only attaches to an existing Host. No launch path,
+  // extra secret file or new field in the shared Windows store is needed.
+  async function antigravityBinding(verify, input = {}) {
+    if (platform !== "win32") throw codeError("host_protected_store_platform_unsupported");
+    const selected = accountStore("antigravity");
+    const command = verify ? "VerifyAntigravityNeutralBinding" : "ResolveAntigravityNeutralBinding";
+    if (selected) return verify ? selected.verifyAntigravityNeutralBinding(input) : selected.resolveAntigravityNeutralBinding(input);
+    const result = await invoke(command, {});
+    const capability = verify ? publicRecord(result?.record) : deserializeRecord(result?.record);
+    try {
+      const binding = await installationStore.resolveBinding({ profileId: input.profileId, delegateId: capability.delegateId });
+      if (!binding.adapters.includes("antigravity") || capability.adapterId !== "antigravity"
+        || capability.state !== "active" || capability.version !== 2 || !sameStrings(capability.scopes, ANTIGRAVITY_SCOPES)
+        || ["region", "principalId", "hostInstallationId", "delegateId"].some(key =>
+          binding[key] !== capability[key] || (input[key] != null && input[key] !== binding[key])))
+        throw codeError("neutral_antigravity_capability_binding_mismatch");
+      assertClientAccountCurrent("antigravity", root);
+      return Object.freeze({ contract: ANTIGRAVITY_BINDING, version: 2, adapterId: "antigravity",
+        region: binding.region, principalId: binding.principalId, hostInstallationId: binding.hostInstallationId,
+        delegateId: binding.delegateId, profileId: binding.profileId, runtimeRoot: join(root, "runtime"),
+        scopes: ANTIGRAVITY_SCOPES, capability });
+    } catch (error) { capability.secretBuffer?.fill(0); throw error; }
+  }
+
   async function disconnectLocalClient(client) {
-    if (!["codex", "openclaw", "trae-work", "workbuddy", "cursor", "dsh", "claude-code"].includes(client)) throw codeError("workbench_account_client_invalid");
+    if (!["codex", "openclaw", "trae-work", "workbuddy", "cursor", "dsh", "claude-code", "antigravity"].includes(client)) throw codeError("workbench_account_client_invalid");
     if (client === "claude-code") assertClaudeCodeStoreRoot(root);
     try {
       const result = await invoke("DisconnectLocalClient", { stdin: JSON.stringify({ client }) });
@@ -1271,6 +1298,8 @@ export function createHostProtectedStore(options = {}) {
     saveDshNeutralBinding,
     resolveDshNeutralBinding,
     verifyDshNeutralBinding,
+    resolveAntigravityNeutralBinding: input => antigravityBinding(false, input),
+    verifyAntigravityNeutralBinding: input => antigravityBinding(true, input),
     removeDshNeutralBinding,
     migrateDshNeutralBinding,
     restoreDshNeutralBinding,

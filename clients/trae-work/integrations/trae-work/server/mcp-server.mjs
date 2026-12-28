@@ -87,6 +87,7 @@ const PENDING_MESSAGE_SCHEMA = Object.freeze({
   type: "object", additionalProperties: false,
   required: ["localMessageId", "conversationKey", "localDelegateId", "peerDelegateId", "contactId", "displayName", "unread", "createdAt", "wakeEligible"],
   properties: {
+    batchId: { type: "string", pattern: "^inbatch_[a-f0-9]{48}$" },
     localMessageId: ID_SCHEMA, conversationKey: ID_SCHEMA, localDelegateId: ID_SCHEMA,
     peerDelegateId: ID_SCHEMA, contactId: { anyOf: [ID_SCHEMA, { type: "null" }] }, displayName: { type: "string" }, peerInstanceDisplayName: { type: "string" },
     unread: { type: "boolean" }, createdAt: { type: "string" }, wakeEligible: { type: "boolean", const: true },
@@ -750,6 +751,7 @@ export function projectPendingMessages(result) {
       || typeof value.displayName !== "string" || !value.displayName || value.displayName.length > 160 || /[\r\n\0]/.test(value.displayName)
       || typeof value.createdAt !== "string" || value.createdAt.length > 80 || !Number.isFinite(Date.parse(value.createdAt))) throw codeError("host_app_response_invalid");
     return { ...Object.fromEntries(["localMessageId", "conversationKey", "localDelegateId", "peerDelegateId", "contactId", "displayName", "unread", "createdAt", "wakeEligible"].map((key) => [key, value[key]])),
+      ...(typeof value.batchId === "string" && /^inbatch_[a-f0-9]{48}$/.test(value.batchId) ? { batchId: value.batchId } : {}),
       ...(value.peerInstanceDisplayName == null ? {} : { peerInstanceDisplayName: safeDisplayName(value.peerInstanceDisplayName, "instance_display_name_invalid") }) };
   });
 }

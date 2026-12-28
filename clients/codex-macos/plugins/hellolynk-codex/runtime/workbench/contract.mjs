@@ -778,7 +778,7 @@ function validateSecurity(value) {
       exactKeys(client, ["clientId", "clientType", "state"], "workbench_snapshot_client_invalid");
       return {
         clientId: safeId(client.clientId, "workbench_snapshot_client_id_invalid"),
-        clientType: oneOf(client.clientType, ["codex", "cursor", "dsh", "openclaw", "trae-work", "workbuddy", "claude-code", "unknown"], "workbench_snapshot_client_type_invalid"),
+        clientType: oneOf(client.clientType, ["codex", "cursor", "dsh", "openclaw", "trae-work", "workbuddy", "claude-code", "antigravity", "unknown"], "workbench_snapshot_client_type_invalid"),
         state: oneOf(client.state, [...CLIENT_STATES], "workbench_snapshot_client_state_invalid"),
       };
     }),

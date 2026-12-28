@@ -2,13 +2,13 @@
   "contract": "hellolynk-private-client-release-v1",
   "client": "claude-code",
   "distribution": "public-authorized-release",
-  "version": "0.1.94",
+  "version": "0.1.95",
   "license": "PolyForm-Shield-1.0.0",
   "installEntry": "install.mjs",
   "artifact": {
-    "path": "hellolynk-claude-code-0.1.94.zip",
-    "bytes": 772739,
-    "sha256": "9ce086e8e96067957445d99d35353ef658777ef9da837a3270cb12a16d769e07"
+    "path": "hellolynk-claude-code-0.1.95.zip",
+    "bytes": 776771,
+    "sha256": "4873f7478b98979b854a9de7dbdfc96a86ac3f5befcfd6b77fb23f382caa8598"
   },
-  "packageManifestSha256": "51ae8081568b7520cc0f5e695d3c03aeb540dd7bd7a793a5b7aaeb4c49e5d607"
+  "packageManifestSha256": "bb2f260800818b43e6653846c9b070af6ac04dc1fa0438279d77a3b160b03a6f"
 }

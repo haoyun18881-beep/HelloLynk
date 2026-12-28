@@ -1,5 +1,5 @@
 import { readCodexConversationDirectory, readCodexIndexedThread } from "./native-conversation-directory.mjs";
-import { readNativeCaller } from "./native-reply-routes.mjs";
+import { readNativeCaller, readNativeCallers, readNativeReplyRoute } from "./native-reply-routes.mjs";
 import crypto from "node:crypto";
 import net from "node:net";
 
@@ -8,14 +8,17 @@ const ALLOWED = new Set(["create_thread", "send_message_to_thread", "read_thread
 
 export function createNativeTaskClient({ env = process.env, connect = net.createConnection,
   timeoutMs = 30_000, connectTimeoutMs = 10_000, executorMetadata = null, registeredCallerThreadId = null,
-  readIndexedThread = readCodexIndexedThread } = {}) {
+  readIndexedThread = readCodexIndexedThread, now = Date.now, pendingOrigins } = {}) {
   const pipePath = env.CODEX_APP_TOOLS_PIPE_PATH?.trim();
   const environmentThreadId = env.CODEX_THREAD_ID?.trim();
   const metadataContext = inspectCodexExecutorMetadata(executorMetadata);
   if (metadataContext.conflict) return null;
-  const callerThreadId = metadataContext.threadId || environmentThreadId || registeredCallerThreadId;
-  if (!pipePath || !callerThreadId) return null;
-  let callerVerified = Boolean(metadataContext.threadId || environmentThreadId);
+  if (!pipePath) return null;
+  const liveCaller = metadataContext.threadId || environmentThreadId;
+  let callerThreadId = liveCaller || registeredCallerThreadId;
+  let callerVerified = Boolean(liveCaller);
+  let callerScope;
+  const retryAfter = new Map();
   let socket = null;
   let connecting = null;
   let connectingSocket = null;
@@ -216,9 +219,19 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
   };
 
   const client = {
-    callerThreadId,
+    get callerThreadId() { return callerThreadId; },
+    get needsCallerRefresh() { return !callerVerified; },
+    desktopKey: crypto.createHash("sha256").update(pipePath).digest("hex"),
     beforeTick() { threadListings = { archivedPages: new Map(), unarchivedIds: null }; },
-    async ensureTools(names) {
+    async ensureTools(names, scope) {
+      const binding = scope && JSON.stringify(scope);
+      if (callerScope !== binding) {
+        // An inherited environment can outlive the window that launched it.
+        // Only a current executor envelope is live evidence on a cold start.
+        callerVerified = Boolean(metadataContext.threadId);
+        retryAfter.clear();
+        callerScope = binding;
+      }
       const available = await list();
       assertCurrentConnection(available);
       if (!Array.isArray(names) || names.some((name) => !ALLOWED.has(name) || !available.tools.has(name)))
@@ -227,14 +240,50 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
         // Runtime calls ensureTools before acquiring its worker lease. A window
         // that is still starting can retry on the existing tick without owning
         // delivery or needing a new model tool call.
-        await verifyLocalCaller(callerThreadId, { turnLimit: 1 });
-        assertCurrentConnection(available);
-        callerVerified = true;
+        const registered = scope ? await readNativeCallers(scope) : [registeredCallerThreadId];
+        const candidates = new Set([liveCaller, ...registered].filter(Boolean));
+        for (const [id, at] of retryAfter) if (at <= now()) retryAfter.delete(id);
+        let failure;
+        const verify = async id => {
+          if (retryAfter.has(id)) return false;
+          callerThreadId = id;
+          try {
+            await verifyLocalCaller(id, { includeTurns: false });
+            assertCurrentConnection(available);
+            callerVerified = true;
+            retryAfter.clear();
+            return true;
+          } catch (error) {
+            callerThreadId = null;
+            assertCurrentConnection(available);
+            if (error.message === "native_tool_error") retryAfter.set(id, now() + 30_000);
+            failure = error;
+            return false;
+          }
+        };
+        for (const id of candidates) if (await verify(id)) return true;
+        // An older install may only have one (now closed) executor saved.
+        // A reply proves its source via a scoped local send record. Never
+        // promote a remote target, a title or a random history row to caller.
+        if (scope && pendingOrigins) {
+          const checked = new Set(candidates);
+          for await (const item of pendingOrigins(scope)) {
+            if (!item.wakeEligible || !item.replyToClientMessageId || item.targetConversationId) continue;
+            const origin = await readNativeReplyRoute(scope, item);
+            if (!origin || checked.has(origin.threadId)) continue;
+            if (await verify(origin.threadId)) return true;
+            checked.add(origin.threadId);
+          }
+        }
+        if (!failure) return false;
+        throw failure;
       }
+      return true;
     },
     async call(tool, args, context) {
       let dispatched = false;
       try {
+        if (!callerThreadId || (!callerVerified && tool !== "read_thread")) throw new Error("native_caller_unavailable");
         if (!ALLOWED.has(tool)) throw new Error("native_tool_disallowed");
         const available = await list();
         assertCurrentConnection(available);
@@ -270,6 +319,7 @@ export function createNativeTaskClient({ env = process.env, connect = net.create
             ? { ...data, _nativeToolSuccess: true } : { value: data, _nativeToolSuccess: true };
         } catch { return { text, _nativeToolSuccess: true }; }
       } catch (error) {
+        if (error.message === "native_tool_error" && callerVerified) callerVerified = false;
         // Discovery/connection failures cannot have executed this tool. Once
         // write() starts, even a synchronous error may be an unknown result.
         if (dispatched) throw error;

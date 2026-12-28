@@ -6,7 +6,7 @@ import { homedir } from 'node:os';
 import { promisify } from 'node:util';
 
 const execute = promisify(execFile);
-const clients = ['codex', 'openclaw', 'trae-work', 'workbuddy', 'dsh', 'claude-code'];
+const clients = ['codex', 'openclaw', 'trae-work', 'workbuddy', 'dsh', 'claude-code', 'antigravity'];
 const contract = 'hellolynk-release-retention-v1';
 // Claude starts every HelloLynk process through one stable copy of the entry, so
 // a command line never names the release that process loaded. The entry records
@@ -78,12 +78,12 @@ export async function runningReleaseNames(releasesRoot) {
   if (process.platform !== 'win32') throw failure('release_retention_process_check_unavailable');
   const root = await rootPath(releasesRoot);
   const literal = `${root}${path.sep}`.replaceAll("'", "''");
-  const script = `$ErrorActionPreference='Stop'; $pattern=[regex]::Escape('${literal}')+'((?:codex|openclaw|trae-work|workbuddy|dsh|claude-code)-[a-f0-9]{64})(?=[\\\\/"\\s]|$)'; $names=@(Get-CimInstance Win32_Process | ForEach-Object { if ($_.CommandLine) { foreach ($m in [regex]::Matches($_.CommandLine,$pattern,'IgnoreCase')) { $m.Groups[1].Value.ToLowerInvariant() } } }); ConvertTo-Json -Compress -InputObject @($names | Sort-Object -Unique)`;
+  const script = `$ErrorActionPreference='Stop'; $pattern=[regex]::Escape('${literal}')+'((?:codex|openclaw|trae-work|workbuddy|dsh|claude-code|antigravity)-[a-f0-9]{64})(?=[\\\\/"\\s]|$)'; $names=@(Get-CimInstance Win32_Process | ForEach-Object { if ($_.CommandLine) { foreach ($m in [regex]::Matches($_.CommandLine,$pattern,'IgnoreCase')) { $m.Groups[1].Value.ToLowerInvariant() } } }); ConvertTo-Json -Compress -InputObject @($names | Sort-Object -Unique)`;
   const shell = path.join(process.env.SystemRoot || process.env.SYSTEMROOT || 'C:\\Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe');
   const result = await execute(shell, ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script],
     { windowsHide: true, timeout: 15000, maxBuffer: 256 * 1024 });
   const names = JSON.parse(result.stdout.replace(/^\uFEFF/, '').trim());
-  if (!Array.isArray(names) || names.some(n => typeof n !== 'string' || !/^(?:codex|openclaw|trae-work|workbuddy|dsh|claude-code)-[a-f0-9]{64}$/.test(n))) {
+  if (!Array.isArray(names) || names.some(n => typeof n !== 'string' || !/^(?:codex|openclaw|trae-work|workbuddy|dsh|claude-code|antigravity)-[a-f0-9]{64}$/.test(n))) {
     throw failure('release_retention_process_check_invalid');
   }
   return names;

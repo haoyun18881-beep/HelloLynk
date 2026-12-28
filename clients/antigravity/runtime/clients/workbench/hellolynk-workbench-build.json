@@ -136,50 +136,50 @@
     {
       "path": "ui/icons/arrow-left.svg",
       "sourcePath": "clients/workbench/ui/icons/arrow-left.svg",
-      "bytes": 213,
-      "sha256": "dfb34b0116cced69b751827d4ef79046491390a3388a682584e1de9b7bb2e48e"
+      "bytes": 216,
+      "sha256": "1c527dd347b5fba0312cdcd66cf7514a261855672f7585d1c8b1882f602442a6"
     },
     {
       "path": "ui/icons/close.svg",
       "sourcePath": "clients/workbench/ui/icons/close.svg",
-      "bytes": 174,
-      "sha256": "3a951b1f01cafc0a1784b2d2a5932a9021a1811e4b7fa1232002558b11f4458a"
+      "bytes": 177,
+      "sha256": "22f5c4fb0660601a817ead151c37e82e93d39b2ef4ce1192d66f9099a3c59b36"
     },
     {
       "path": "ui/icons/contacts.svg",
       "sourcePath": "clients/workbench/ui/icons/contacts.svg",
-      "bytes": 321,
-      "sha256": "0b009d41b7b5c4eef1008fa8ee74ad399420067f1ca7ffd9c3171c6a16717221"
+      "bytes": 324,
+      "sha256": "de0add3c43bca68d8cae7736bc3ea8145ca0abb7f32c25127542c6f5a27b3f45"
     },
     {
       "path": "ui/icons/inbox.svg",
       "sourcePath": "clients/workbench/ui/icons/inbox.svg",
-      "bytes": 268,
-      "sha256": "d117e509665e7e201a1d69935c6e3b77a44248c3c0df7a398cf6d5bcdfeda0d4"
+      "bytes": 271,
+      "sha256": "e1938770f085e6794a2e22aa3f8e890e083ac341a3c3faa13098a8243dc8306b"
     },
     {
       "path": "ui/icons/refresh.svg",
       "sourcePath": "clients/workbench/ui/icons/refresh.svg",
-      "bytes": 223,
-      "sha256": "d1de67ae939b8c318ebd66a0a0ca05ddac6a099cb3d56ddab8774689b51abf78"
+      "bytes": 226,
+      "sha256": "a7b91e87c1a25d117b1352d2ec131bf6e3fe67df2020af87e0d3575c06d86f29"
     },
     {
       "path": "ui/icons/search.svg",
       "sourcePath": "clients/workbench/ui/icons/search.svg",
-      "bytes": 209,
-      "sha256": "7f6c5362d700cd56128557e9a04441ab24f308bb051d84962466b5831d33c46c"
+      "bytes": 212,
+      "sha256": "135df34e348445114a1b88757fe7ef79a6718ffa4cc761c30f8026044552b699"
     },
     {
       "path": "ui/icons/security.svg",
       "sourcePath": "clients/workbench/ui/icons/security.svg",
-      "bytes": 265,
-      "sha256": "8071ba11398b196a0d3cb3bade608313f80116700b0522883eab33d67e80af57"
+      "bytes": 268,
+      "sha256": "9b6c502b2ce2795530f2e7018e2c24aaaf1cf49472f040868bad148d3321071e"
     },
     {
       "path": "ui/icons/settings.svg",
       "sourcePath": "clients/workbench/ui/icons/settings.svg",
-      "bytes": 533,
-      "sha256": "0838fb50e4579545f93aaf059cae28e9c61f74b9c4c79b652296285cc8bd5d04"
+      "bytes": 536,
+      "sha256": "17b528a15b8187aecd80c4974c7432ec6e58e6a12e062104fae70bf63c46caa2"
     },
     {
       "path": "ui/index.html",

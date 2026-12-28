@@ -479,7 +479,7 @@ function publicBinding(value) {
 function launchBinding(value) {
   return Object.freeze({
     ...publicBinding(value), delegateId: value.delegateId, profileId: value.profileId,
-    adapterId: "trae-work", version: 2, scopes: Object.freeze([...value.scopes]),
+    adapterId: value.adapterId, version: 2, scopes: Object.freeze([...value.scopes]),
     ...(value.releaseRoot ? {
       releaseRoot: value.releaseRoot, releaseManifestSha256: value.releaseManifestSha256,
       runnerRelativePath: value.runnerRelativePath, profileManifestPath: value.profileManifestPath,

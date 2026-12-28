@@ -12,6 +12,7 @@ import { clientAccountBaseRoot } from "../clients/core/hellolynk-client-account.
 import { createDeviceEnrollmentClient } from "../clients/core/hellolynk-device-enrollment.mjs";
 import { verifyPinnedNeutralHostRuntime } from "../clients/core/hellolynk-neutral-host-launcher.mjs";
 import {
+  ANTIGRAVITY_SCOPES,
   createHostProtectedStore,
   HELLOLYNK_CODEX_NEUTRAL_EXACT_SCOPES,
   HELLOLYNK_CURSOR_NEUTRAL_EXACT_SCOPES,
@@ -23,7 +24,10 @@ import {
   verifyHostProtectedStorePath,
 } from "../clients/core/hellolynk-host-protected-store.mjs";
 
-const ADAPTER_IDS = Object.freeze(["codex", "cursor", "dsh", "openclaw", "trae-work", "workbuddy", "claude-code"]);
+const INSTALLABLE_IDS = Object.freeze(["codex", "cursor", "dsh", "openclaw", "trae-work", "workbuddy", "claude-code"]);
+// The Antigravity plugin binds itself. An upgrade of another client must still
+// validate that binding in the shared manifest without reissuing its grant.
+const ADAPTER_IDS = Object.freeze([...INSTALLABLE_IDS, "antigravity"]);
 
 const args = parseArgs(process.argv.slice(2));
 const requestedClient = requiredClient(args.client);
@@ -137,6 +141,7 @@ const verificationDelegate = freshPreBind ? Object.freeze({
     profileId: profileIdsByAdapter[verificationAdapter],
   });
 const verificationScopes = {
+  antigravity: ANTIGRAVITY_SCOPES,
   codex: HELLOLYNK_CODEX_NEUTRAL_EXACT_SCOPES,
   cursor: HELLOLYNK_CURSOR_NEUTRAL_EXACT_SCOPES,
   dsh: HELLOLYNK_DSH_NEUTRAL_EXACT_SCOPES,
@@ -744,7 +749,7 @@ function optionalBoolean(value, code) {
 
 function requiredClient(value) {
   const client = String(value || "");
-  if (!ADAPTER_IDS.includes(client)) throw new Error("activation_client_invalid");
+  if (!INSTALLABLE_IDS.includes(client)) throw new Error("activation_client_invalid");
   return client;
 }
 
@@ -784,7 +789,7 @@ function isStrictDescendant(value, parent) {
 export function resolveAdapterProfileIds(
   profileManifestValue,
   installationValue,
-  requestedAdapters = ADAPTER_IDS,
+  requestedAdapters = INSTALLABLE_IDS,
 ) {
   if (!Array.isArray(requestedAdapters) || requestedAdapters.length < 1
     || requestedAdapters.length > ADAPTER_IDS.length

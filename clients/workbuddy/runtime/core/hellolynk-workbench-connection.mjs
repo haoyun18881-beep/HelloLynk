@@ -31,7 +31,7 @@ export function createWorkbenchAccountOpener(options = {}) {
 
 export function isWorkbenchConnectionRequired(error) {
   return ["host_installation_missing", "host_delegate_binding_missing", "workbench_connection_required"].includes(error?.code)
-    || /^neutral_(?:codex|openclaw|trae_work|workbuddy|cursor|dsh|claude_code)_binding_configuration_required$/.test(String(error?.code || ""));
+    || /^neutral_(?:codex|openclaw|trae_work|workbuddy|cursor|dsh|claude_code|antigravity)_binding_configuration_required$/.test(String(error?.code || ""));
 }
 
 export function workbenchConnectionError(error) {

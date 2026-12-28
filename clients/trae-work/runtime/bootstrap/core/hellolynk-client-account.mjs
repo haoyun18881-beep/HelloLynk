@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { applyCurrentUserAcl, defaultNeutralHostStoreRoot, withNeutralHostStoreLock } from "./hellolynk-neutral-host-installation-store.mjs";
 
-export const ACCOUNT_CLIENTS = Object.freeze(["codex", "openclaw", "trae-work", "workbuddy", "dsh", "claude-code"]);
+export const ACCOUNT_CLIENTS = Object.freeze(["codex", "openclaw", "trae-work", "workbuddy", "dsh", "claude-code", "antigravity"]);
 const GENERATION = /^[a-f0-9]{32}$/;
 const INITIAL = "initial";
 

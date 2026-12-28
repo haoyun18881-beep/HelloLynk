@@ -29,6 +29,52 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
   let statePath;
   let scannedThreads = new Set();
   let readinessFailure;
+  const waitingOrigins = new Set();
+  // Only desktop bridges with independent window-local lifecycle views opt
+  // in. An offer is a hint, never permission to deliver or to write the ledger.
+  const desktop = native?.desktopKey;
+  const offerBusy = error => ["ENOENT", "EBUSY", "EPERM"].includes(error.code);
+  const freshOffer = (offer, wait) => offer && offer.round === wait.round && validIdOrNull(offer.desktop)
+    && offer.desktop !== wait.desktop && wait.ids.includes(offer.id) && now() - offer.at >= 0 && now() - offer.at <= 3 * pollMs;
+  const offerHandoff = async nextScope => {
+    const { filename, hash } = nativeTaskStateLocation(nextScope);
+    const saved = await readOptionalState(filename);
+    const wait = saved?.waitingOrigins;
+    if (!wait || wait.desktop === desktop || saved.scopeHash !== hash || !Array.isArray(wait.ids)) return;
+    if (freshOffer(await readOptionalState(filename + ".offer"), wait)) return;
+    for (const id of wait.ids) {
+      let result;
+      try { result = await native.inspectThread(validId(id)); }
+      catch { continue; }
+      if (result.state !== "present" || !canNotifyOrigin(result)) continue;
+      if (closed || !scopeMatches(nextScope, checkScope(await adapter.nativeTaskScope()))) return;
+      try { await writeState(filename + ".offer", { round: wait.round, id, desktop, at: now() }); }
+      catch (error) { if (!offerBusy(error)) throw error; }
+      return;
+    }
+  };
+  const finishDesktopTick = async () => {
+    const previous = state.waitingOrigins;
+    const ids = [...waitingOrigins].sort();
+    if (!ids.length && !previous && !state.preferredDesktop) return;
+    const same = previous?.desktop === desktop && JSON.stringify(previous.ids) === JSON.stringify(ids);
+    const file = statePath + ".offer";
+    const offer = previous && await readOptionalState(file);
+    if (offer) await fs.unlink(file).catch(error => { if (!offerBusy(error)) throw error; });
+    delete state.preferredDesktop;
+    // Only yield after all attempts and confirmations have settled. A crashed
+    // successor can delay election briefly but never holds the OS lease.
+    if (offer && freshOffer(offer, previous) && ids.includes(offer.id) && offer.desktop !== desktop) {
+      delete state.waitingOrigins;
+      state.preferredDesktop = { key: offer.desktop, until: now() + 2 * pollMs };
+      await persist();
+      await releaseCurrent();
+    } else if (!same) {
+      if (ids.length) state.waitingOrigins = { desktop, ids, round: crypto.randomUUID() };
+      else delete state.waitingOrigins;
+      await persist();
+    }
+  };
   const inspectionFailures = new Map();
   let threadSnapshots = new Map();
   const releaseCurrent = async () => {
@@ -44,9 +90,14 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
   };
   const scopeMatches = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const loadScope = async (nextScope) => {
-    await native.ensureTools?.(["create_thread", "send_message_to_thread", "read_thread", "list_archived_threads"]);
+    if (await native.ensureTools?.(["create_thread", "send_message_to_thread", "read_thread", "list_archived_threads"], nextScope) === false)
+      return false;
+    readinessFailure = null;
     const candidate = await acquireLease(nextScope);
-    if (!candidate) return false;
+    if (!candidate) {
+      if (desktop) await offerHandoff(nextScope);
+      return false;
+    }
     try {
       if (closed) return false;
       const { hash, filename: nextPath } = nativeTaskStateLocation(nextScope);
@@ -60,6 +111,9 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
         if (!stat.isFile() || stat.isSymbolicLink()) throw new Error("native_state_path_unsafe");
         nextState = JSON.parse(await fs.readFile(nextPath, "utf8"));
         validateState(nextState, hash);
+        const preferred = nextState.preferredDesktop;
+        if (desktop && preferred && preferred.key !== desktop && preferred.until > now()
+          && preferred.until <= now() + 2 * pollMs) return false;
       } catch (error) {
         if (error.code !== "ENOENT") throw error;
         nextState = { version: 1, scopeHash: hash, conversations: {} };
@@ -87,11 +141,9 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
     if (closed || !native) return false;
     const nextScope = checkScope(await adapter.nativeTaskScope());
     if (closed) return false;
-    if (scope && !scopeMatches(scope, nextScope)) await releaseCurrent();
+    if (scope && (!scopeMatches(scope, nextScope) || native.needsCallerRefresh)) await releaseCurrent();
     try {
-      const ready = lease ? true : await loadScope(nextScope);
-      readinessFailure = null;
-      return ready;
+      return lease ? true : await loadScope(nextScope);
     } catch (error) {
       readinessFailure = { scope: nextScope, failure: { code: safeCode(error), at: now() } };
       throw error;
@@ -113,7 +165,7 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
       // Catalog failures cannot stop the existing inbox receiver.
       await directoryTick();
       await native.beforeReceive?.();
-      threadSnapshots = new Map(); scannedThreads = new Set();
+      threadSnapshots = new Map(); scannedThreads = new Set(); waitingOrigins.clear();
       // Scan metadata to the end before choosing the newest whole messages.
       // A transport page is not the size of a model batch.
       const groups = new Map();
@@ -206,6 +258,7 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
       state.pendingUnknownCount = unknownCount;
       if (!firstError && !inspectionFailures.size && state.deliveryFailure) { delete state.deliveryFailure; changed = true; }
       if (changed) await persist();
+      if (desktop && await stillCurrent()) await finishDesktopTick();
       if (firstError) throw firstError;
     })().catch(async error => {
       if (state && lease && state.deliveryFailure?.code !== safeCode(error)) {
@@ -228,7 +281,16 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
     directoryFlight = publishDirectory(directoryScope, directoryStillCurrent).catch(error => onError({ code: safeCode(error), operation: "directory" }));
     try { await directoryFlight; } finally { directoryFlight = null; }
   }
-  const persist = async () => {
+  const persist = () => writeState(statePath, state);
+  const readOptionalState = async filename => {
+    try {
+      await assertNoReparsePath(path.dirname(filename));
+      const stat = await fs.lstat(filename);
+      if (!stat.isFile() || stat.isSymbolicLink()) throw new Error("native_state_path_unsafe");
+      return JSON.parse(await fs.readFile(filename, "utf8"));
+    } catch (error) { if (!offerBusy(error)) throw error; return null; }
+  };
+  const writeState = async (statePath, state) => {
     const temporary = `${statePath}.${process.pid}.${crypto.randomBytes(8).toString("hex")}.tmp`;
     try {
       await assertNoReparsePath(path.dirname(statePath));
@@ -279,7 +341,12 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
     let threadId = original ? target.slice(originPrefix.length) : state.carriers[target];
     if (!original && !threadId) threadId = await native.legacyCarrier?.(target.slice(conversationPrefix.length), scope);
     if (!threadId) return original || native.canCreate === false ? null : { threadId: null, original: false };
-    const result = await inspectThread(threadId);
+    let result;
+    try { result = await inspectThread(threadId); }
+    catch (error) {
+      if (desktop && original) waitingOrigins.add(threadId);
+      throw error;
+    }
     if (["archived", "deleted"].includes(result?.state)) {
       if (original) return null;
       await carrierClosed(target, threadId);
@@ -287,6 +354,7 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
     }
     const canNotify = original ? (native.canNotifyOrigin || canNotifyOrigin)(result)
       : native.canNotifyCarrier ? native.canNotifyCarrier(result) : canNotifyCarrier(result, native.canNotifyOrigin);
+    if (desktop && original && !canNotify) waitingOrigins.add(threadId);
     // A host may use a reusable routing key to locate a carrier, while its
     // model tools use a concrete native session ID (OpenClaw). Pin that ID.
     return canNotify ? { threadId: !original && result.nativeThreadId ? validId(result.nativeThreadId) : threadId, original } : null;
@@ -342,7 +410,7 @@ export function createNativeInboxRuntime({ adapter, native, adapterId, acquireLe
       record.dispatchState = "started";
       await persist();
       if (!await stillCurrent()) throw new Error("native_scope_changed");
-      const prompt = batchPrompt(batch, noticeLocale);
+      const prompt = batchPrompt(attempted.count == null ? batch : attempted, noticeLocale);
       // Do not reuse cached idle state for a second batch in the same tick.
       if (target.threadId) threadSnapshots.delete(target.threadId);
       const context = { batchId: id, target: batch.target, original: target.original, stillCurrent, noticeLocale,
