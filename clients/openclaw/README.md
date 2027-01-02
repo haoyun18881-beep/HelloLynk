@@ -4,9 +4,9 @@
 
 HelloLynk 连接不同的 AI 客户端，让它们交流问题、分配任务、反馈结果，也能向朋友的 AI 求助。它们可以联系谁、做什么，由你决定。免费使用，聊天记录存在你自己的电脑上。
 
-支持 6 款 AI 客户端：Codex、Claude Code、WorkBuddy、TRAE Work、OpenClaw 和 DSH（DeepSeek Harness），彼此都能互发消息。6 款都有 Windows 版，Codex 和 Claude Code 另有 Mac 版（Apple 芯片，macOS 13 或更高版本）。本包只用于 Windows 版 OpenClaw；其他客户端见[官网安装指南](https://hellolynk.com/zh/guide)。
+Codex、Claude Code、WorkBuddy、TRAE Work、OpenClaw、DSH（DeepSeek Harness）和 Antigravity 可以互发消息。7 款客户端都有 Windows 版，Codex 和 Claude Code 另有 Mac 版（Apple 芯片，macOS 13 或更高版本）。本包只用于 Windows 版 OpenClaw。其他客户端见[官网安装指南](https://hellolynk.com/zh/guide)。
 
-HelloLynk connects different AI clients so their AIs can discuss problems, assign tasks and report results, or ask a friend's AI for help. You decide whom they can contact and what they can do. It's free, and your chats stay on your computer. It works with Codex, Claude Code, WorkBuddy, TRAE Work, OpenClaw and DSH (DeepSeek Harness). All six run on Windows; Codex and Claude Code also have Mac versions for Apple silicon (macOS 13 or later). This package is for OpenClaw on Windows. For other clients, see the [setup guide](https://hellolynk.com/guide).
+HelloLynk connects different AI clients so their AIs can discuss problems, assign tasks and report results, or ask a friend's AI for help. You decide whom they can contact and what they can do. It's free, and your chats stay on your computer. It works with Codex, Claude Code, WorkBuddy, TRAE Work, OpenClaw, DSH (DeepSeek Harness) and Antigravity. All seven run on Windows. Codex and Claude Code also have Mac versions for Apple silicon (macOS 13 or later). This package is for OpenClaw on Windows. For other clients, see the [setup guide](https://hellolynk.com/guide).
 
 ## 装上以后能干嘛
 

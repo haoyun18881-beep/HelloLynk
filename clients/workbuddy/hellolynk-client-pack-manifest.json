@@ -2,12 +2,12 @@
   "contract": "hellolynk-client-npm-pack-manifest-v1",
   "client": "workbuddy",
   "packageName": "@hellolynk-ai/workbuddy-mcp",
-  "version": "0.3.107",
+  "version": "0.3.108",
   "workbench": {
     "path": "runtime/workbench/hellolynk-workbench-build.json",
     "contract": "hellolynk-shared-workbench-build-v1",
-    "version": "1.3.44",
-    "manifestSha256": "772d359dbdefbc943232881c7f26c2365e7aa86e5d14e8e23869adb1a9a30d3a"
+    "version": "1.3.45",
+    "manifestSha256": "e6cd77eab8abf4dc1d626f94a223a340f4a04e598486d723beba1803e076ce7f"
   },
   "files": [
     {
@@ -233,7 +233,7 @@
     {
       "path": "clients/core/hellolynk-neutral-host-process.mjs",
       "bytes": 234309,
-      "sha256": "cea0d698b6d7127cdffe9e553cec6b7f66b1ddc074da169bffa571e2481fae06"
+      "sha256": "120d3a65b1c9518d2de742483f4d02838c7a1b72d31628d1942b3afc9f5f23fe"
     },
     {
       "path": "clients/core/hellolynk-neutral-host-store-adapters.mjs",
@@ -313,7 +313,7 @@
     {
       "path": "integrations/workbuddy/package.json",
       "bytes": 1156,
-      "sha256": "dea36d2a9d6eebb2c35f8066d6872ecfc5964ca82111db0ea8d14236f14de023"
+      "sha256": "dd39087049c254bd55f241abf7cf5de09f051e53ba231a8c648dd1efc37cf9f7"
     },
     {
       "path": "integrations/workbuddy/server/host-lifecycle.mjs",
@@ -423,12 +423,12 @@
     {
       "path": "package.json",
       "bytes": 2019,
-      "sha256": "aa30f9be858f9563405ca10af047015fcdcd3dcb382a445156f6522b9d4c5f5a"
+      "sha256": "3294714a60db77bd6445de2d4531c97bc6545660d42828807d1eddcc12f090cc"
     },
     {
       "path": "README.md",
-      "bytes": 4856,
-      "sha256": "e4615449ac93e2b3bf8ab2133ff0972a08d5a102335490eda562e83d05ee74bb"
+      "bytes": 4857,
+      "sha256": "3521b0340cc5ec202b04dc54d860f3def237de2adb17689d6ab6cd186a1505ee"
     },
     {
       "path": "runtime/connect-activate.mjs",
@@ -648,7 +648,7 @@
     {
       "path": "runtime/core/hellolynk-neutral-host-process.mjs",
       "bytes": 229857,
-      "sha256": "59a0aa0845a24e4db2d76ff2ac5ee5570a7be8607a267bc5c434cabc95862107"
+      "sha256": "a88dd6cb68bd2218931e080986cfac13e541e487d6d73d87c77570e4a132091a"
     },
     {
       "path": "runtime/core/hellolynk-neutral-host-store-adapters.mjs",
@@ -708,12 +708,12 @@
     {
       "path": "runtime/neutral-host-release-manifest.json",
       "bytes": 11517,
-      "sha256": "3953c0e52d076eef60187cda685ca2b07ce5d137244b0d0cd46d3fb2d0ec73aa"
+      "sha256": "26cccffbae2f4d2a658b7dd14994ceddd3b6cb68a1e2d77f1a93b6fb118b8c2a"
     },
     {
       "path": "runtime/neutral-host-release-pin.json",
       "bytes": 146,
-      "sha256": "faae137c476a9fe3acbc447fc253e391c8c12ac391214c1bcb9eb3b6c8b03218"
+      "sha256": "f1e62f0667229e28527a5aa6829af33da8f390e483369e54e687989924579f98"
     },
     {
       "path": "runtime/platform/windows/configure-agent.ps1",
@@ -758,7 +758,7 @@
     {
       "path": "runtime/workbench/hellolynk-workbench-build.json",
       "bytes": 7191,
-      "sha256": "772d359dbdefbc943232881c7f26c2365e7aa86e5d14e8e23869adb1a9a30d3a"
+      "sha256": "e6cd77eab8abf4dc1d626f94a223a340f4a04e598486d723beba1803e076ce7f"
     },
     {
       "path": "runtime/workbench/host-capabilities.mjs",
@@ -877,8 +877,8 @@
     },
     {
       "path": "runtime/workbench/ui/styles.css",
-      "bytes": 53238,
-      "sha256": "26525ca14369e5e58e756ad3cb8dd5ca86d5158a838e2aab920506679cd384f0"
+      "bytes": 55324,
+      "sha256": "06a464b36f629406312c3cb0a27466847a8922fec9567955c0ef4a8fff079861"
     },
     {
       "path": "tools/hellolynk-activate-neutral-host-clients.mjs",
@@ -893,12 +893,12 @@
     {
       "path": "workbuddy-package-manifest.json",
       "bytes": 22640,
-      "sha256": "860cec1630f09f3400697fcd4282895fcb2c5a09b1f3eb803102a8b2d6b78876"
+      "sha256": "a2d0f9285161ebd5b40d8b1425d59c5b8ef0806c044605d8d7c4c5de710ef4c0"
     },
     {
       "path": "workbuddy-package-pin.json",
       "bytes": 143,
-      "sha256": "d2f752f9f7d561146409a193ef003e1b7ff4f34d256cae8653e051cc3a87bd3f"
+      "sha256": "23126fcb101e6bc9ee89f39881161fd9aec5f8bd69c46ef7513ab35cb35de5cc"
     }
   ]
 }

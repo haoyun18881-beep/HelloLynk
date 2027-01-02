@@ -7,7 +7,7 @@ import { installedRoot, launchAntigravityHost } from "./host-runner.mjs";
 
 const policy = { adapterId: "antigravity", bindingContract: ANTIGRAVITY_BINDING, exactScopes: ANTIGRAVITY_SCOPES };
 const surface = createRestrictedStdioMcpSurface({
-  name: "hellolynk-antigravity", title: "HelloLynk 通讯", version: "0.1.1",
+  name: "hellolynk-antigravity", title: "HelloLynk 通讯", version: "0.1.2",
   instructions: conversationGuidance,
   tools: TRAE_WORK_TOOLS.filter(item => item.name !== "hellolynk_open_inbox"),
 });

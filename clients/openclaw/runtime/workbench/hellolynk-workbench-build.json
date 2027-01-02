@@ -1,6 +1,6 @@
 {
   "contract": "hellolynk-shared-workbench-build-v1",
-  "version": "1.3.44",
+  "version": "1.3.45",
   "sourceRoot": "clients/workbench",
   "contracts": {
     "snapshotSchemaVersion": 12,
@@ -208,8 +208,8 @@
     {
       "path": "ui/styles.css",
       "sourcePath": "clients/workbench/ui/styles.css",
-      "bytes": 53238,
-      "sha256": "26525ca14369e5e58e756ad3cb8dd5ca86d5158a838e2aab920506679cd384f0"
+      "bytes": 55324,
+      "sha256": "06a464b36f629406312c3cb0a27466847a8922fec9567955c0ef4a8fff079861"
     }
   ]
 }

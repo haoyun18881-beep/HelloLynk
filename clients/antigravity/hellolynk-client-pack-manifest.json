@@ -2,12 +2,12 @@
   "contract": "hellolynk-client-npm-pack-manifest-v1",
   "client": "antigravity",
   "packageName": "@hellolynk-ai/antigravity-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "workbench": {
     "path": "runtime/clients/workbench/hellolynk-workbench-build.json",
     "contract": "hellolynk-shared-workbench-build-v1",
-    "version": "1.3.44",
-    "manifestSha256": "772d359dbdefbc943232881c7f26c2365e7aa86e5d14e8e23869adb1a9a30d3a"
+    "version": "1.3.45",
+    "manifestSha256": "e6cd77eab8abf4dc1d626f94a223a340f4a04e598486d723beba1803e076ce7f"
   },
   "files": [
     {
@@ -28,7 +28,7 @@
     {
       "path": "package.json",
       "bytes": 1161,
-      "sha256": "80a80f035a6ba0323ce3a53cc7fb9123b23ee43ccc95d85c46c20e8b2c360ce0"
+      "sha256": "31eea1f692568692dddf6c2272ff305ad387213f13e6113741211fb3c85d7ec0"
     },
     {
       "path": "plugin.json",
@@ -253,7 +253,7 @@
     {
       "path": "runtime/clients/core/hellolynk-neutral-host-process.mjs",
       "bytes": 229857,
-      "sha256": "59a0aa0845a24e4db2d76ff2ac5ee5570a7be8607a267bc5c434cabc95862107"
+      "sha256": "a88dd6cb68bd2218931e080986cfac13e541e487d6d73d87c77570e4a132091a"
     },
     {
       "path": "runtime/clients/core/hellolynk-neutral-host-store-adapters.mjs",
@@ -343,7 +343,7 @@
     {
       "path": "runtime/clients/workbench/hellolynk-workbench-build.json",
       "bytes": 7191,
-      "sha256": "772d359dbdefbc943232881c7f26c2365e7aa86e5d14e8e23869adb1a9a30d3a"
+      "sha256": "e6cd77eab8abf4dc1d626f94a223a340f4a04e598486d723beba1803e076ce7f"
     },
     {
       "path": "runtime/clients/workbench/host-capabilities.mjs",
@@ -462,8 +462,8 @@
     },
     {
       "path": "runtime/clients/workbench/ui/styles.css",
-      "bytes": 53238,
-      "sha256": "26525ca14369e5e58e756ad3cb8dd5ca86d5158a838e2aab920506679cd384f0"
+      "bytes": 55324,
+      "sha256": "06a464b36f629406312c3cb0a27466847a8922fec9567955c0ef4a8fff079861"
     },
     {
       "path": "runtime/integrations/antigravity/app.mjs",
@@ -493,7 +493,7 @@
     {
       "path": "runtime/integrations/antigravity/host.mjs",
       "bytes": 2553,
-      "sha256": "cdcb7460b0e38cb3ce37f34609bef03965e7ed4b03da83e7693d331a4a95b84c"
+      "sha256": "962f485f28243eb859c353a1610d74663ccde1fdd7028cdf316c93256371c424"
     },
     {
       "path": "runtime/integrations/antigravity/inbox.mjs",
@@ -513,7 +513,7 @@
     {
       "path": "runtime/integrations/trae-work/package.json",
       "bytes": 485,
-      "sha256": "1f52b9a03e285892098be6924287d79cf25b0807d63c7c0c5e9921325445ee94"
+      "sha256": "fe90426dc2ea840a947edcd6e768a5d5f57b96b98cc09460398b54795a257191"
     },
     {
       "path": "runtime/integrations/trae-work/server/dynamic-ui-contract.mjs",

@@ -1,6 +1,6 @@
 {
   "name": "@hellolynk-ai/antigravity-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "HelloLynk for Google Antigravity on Windows. Send work to Codex and other authorized AI clients and get replies in the original conversation.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",

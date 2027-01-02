@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "release/integrations/trae-work/package.json",
-      "sha256": "9e4d2d97fccdcadf5348face0fd78d67c8e7dde773b931242e0e811e0ac06899"
+      "sha256": "4e410a56a6884bf3f09e9214786677faf45ddf409574e0052667faefbf53c119"
     },
     {
       "path": "connect-activate.mjs",
@@ -200,7 +200,7 @@
     },
     {
       "path": "core/hellolynk-neutral-host-process.mjs",
-      "sha256": "cea0d698b6d7127cdffe9e553cec6b7f66b1ddc074da169bffa571e2481fae06"
+      "sha256": "120d3a65b1c9518d2de742483f4d02838c7a1b72d31628d1942b3afc9f5f23fe"
     },
     {
       "path": "core/hellolynk-neutral-host-store-adapters.mjs",

@@ -2,12 +2,12 @@
   "contract": "hellolynk-client-npm-pack-manifest-v1",
   "client": "codex",
   "packageName": "@hellolynk-ai/codex-plugin",
-  "version": "0.2.113-macos.1",
+  "version": "0.2.114-macos.1",
   "workbench": {
     "path": "plugins/hellolynk-codex/runtime/workbench/hellolynk-workbench-build.json",
     "contract": "hellolynk-shared-workbench-build-v1",
-    "version": "1.3.44",
-    "manifestSha256": "772d359dbdefbc943232881c7f26c2365e7aa86e5d14e8e23869adb1a9a30d3a"
+    "version": "1.3.45",
+    "manifestSha256": "e6cd77eab8abf4dc1d626f94a223a340f4a04e598486d723beba1803e076ce7f"
   },
   "files": [
     {
@@ -33,7 +33,7 @@
     {
       "path": "package.json",
       "bytes": 1776,
-      "sha256": "a8f07bbde48c3a9948cf6dd55c8eebbd6fcfb2c6fb18380490d36343da84a57c"
+      "sha256": "3ebc656dedb7dcbd98b6154e14b83a7506ec4325039bf986d683170198a2a710"
     },
     {
       "path": "plugins/hellolynk-codex/.app.json",
@@ -43,7 +43,7 @@
     {
       "path": "plugins/hellolynk-codex/.codex-plugin/plugin.json",
       "bytes": 1669,
-      "sha256": "76101994b7e97c8675d67e09a83ce1344ec58625e54fd7c814eb15517a379635"
+      "sha256": "f9edb6c5a96301ca9d61566a6af0e711de1b6c9d0913dcda1c0af73da1726d78"
     },
     {
       "path": "plugins/hellolynk-codex/.mcp.json",
@@ -58,7 +58,7 @@
     {
       "path": "plugins/hellolynk-codex/package.json",
       "bytes": 1030,
-      "sha256": "4ccce03fa932bcc213b9ac815cf49fe7d0f6b67bb9fcfa45bad90bbb3c4d7df9"
+      "sha256": "1cd55fba99eb679f75e11b01f59c4d7f4c0bf8534d182cbe2c15fb6a18072fa5"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/bootstrap/core/hellolynk-client-account.mjs",
@@ -348,7 +348,7 @@
     {
       "path": "plugins/hellolynk-codex/runtime/core/hellolynk-neutral-host-process.mjs",
       "bytes": 229857,
-      "sha256": "59a0aa0845a24e4db2d76ff2ac5ee5570a7be8607a267bc5c434cabc95862107"
+      "sha256": "a88dd6cb68bd2218931e080986cfac13e541e487d6d73d87c77570e4a132091a"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/core/hellolynk-neutral-host-store-adapters.mjs",
@@ -408,12 +408,12 @@
     {
       "path": "plugins/hellolynk-codex/runtime/neutral-host-release-manifest.json",
       "bytes": 14698,
-      "sha256": "d059d9031fb9bd1cdf16240133cdedef0b746d9e4c22b0d4a393b45a60f0b627"
+      "sha256": "e72bf0f3e7081c8202cf8f23f7ff22df188e428c8a421f56bbf120709ef70d08"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/neutral-host-release-pin.json",
       "bytes": 146,
-      "sha256": "c2b643d7d41565008577fc65b647d35fcfcfe4153c41f51cb1a2dbc1e3e362a0"
+      "sha256": "b575aa5892b174b22b28fb33bb97ea921c44e486ec7f306e9760db46759de572"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/platform/darwin/hellolynk-keychain-helper.bin",
@@ -468,7 +468,7 @@
     {
       "path": "plugins/hellolynk-codex/runtime/workbench/hellolynk-workbench-build.json",
       "bytes": 7191,
-      "sha256": "772d359dbdefbc943232881c7f26c2365e7aa86e5d14e8e23869adb1a9a30d3a"
+      "sha256": "e6cd77eab8abf4dc1d626f94a223a340f4a04e598486d723beba1803e076ce7f"
     },
     {
       "path": "plugins/hellolynk-codex/runtime/workbench/host-capabilities.mjs",
@@ -587,8 +587,8 @@
     },
     {
       "path": "plugins/hellolynk-codex/runtime/workbench/ui/styles.css",
-      "bytes": 53238,
-      "sha256": "26525ca14369e5e58e756ad3cb8dd5ca86d5158a838e2aab920506679cd384f0"
+      "bytes": 55324,
+      "sha256": "06a464b36f629406312c3cb0a27466847a8922fec9567955c0ef4a8fff079861"
     },
     {
       "path": "plugins/hellolynk-codex/server/codex-neutral-production.mjs",
@@ -647,8 +647,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4812,
-      "sha256": "73d8df9fb1ce2f0359862fc49f7b69da9c7b632151d4352a9ce47d6cde89c511"
+      "bytes": 4813,
+      "sha256": "8c601c83f6c93284d3db48b569a9cb4c86d03df4160976253d90ed415c2489e7"
     },
     {
       "path": "tools/hellolynk-activate-neutral-host-clients.mjs",
